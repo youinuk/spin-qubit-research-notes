@@ -1,0 +1,15 @@
+{
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "matplotlib": "3.10.8",
+  "max_global_Qv_difference": 1.7139067942650854e-15,
+  "max_step_refinement_difference": 5.98675509742852e-7,
+  "svg_sha256": {
+    "D3-01_landscape_symmetries.svg": "3fa3b2eb8cdc750420059b8a49f2b682e3246640578fa07e64b64224f6d177d3",
+    "D3-02_dynamics_comparison.svg": "0a8de8d9bf1b9f78b76dc9115cefdf754fd75a19c4537ab077dfcf6986fddf80",
+    "D3-03_folded_candidates.svg": "8b03ef6fe7a68ec0aed2a68cc71448d9500db2b6eb8abac2ccc0e407fdac6eb7"
+  },
+  "svg_xml_pass": true,
+  "regeneration_match": true,
+  "tests_passed": 7
+}

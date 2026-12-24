@@ -1,0 +1,6 @@
+id,classification,source,verification_level,path
+D3_global_symmetry.py,new_educational,D-3.1–D-3.7; analytic 2x2 propagation,unit_tests_and_example_rerun,D3_global_symmetry.py
+generate_figures.py,new_educational,D-3 equations and synthetic landscape,svg_xml_and_regeneration_hash,generate_figures.py
+D3-01_landscape_symmetries.svg,new_educational,synthetic example; not manuscript Fig. 2,svg_xml_and_regeneration_hash,../../figures/D3-01_landscape_symmetries.svg
+D3-02_dynamics_comparison.svg,new_educational,synthetic example; not manuscript Fig. 2,svg_xml_and_regeneration_hash,../../figures/D3-02_dynamics_comparison.svg
+D3-03_folded_candidates.svg,new_educational,synthetic example; not manuscript Fig. 2,svg_xml_and_regeneration_hash,../../figures/D3-03_folded_candidates.svg
