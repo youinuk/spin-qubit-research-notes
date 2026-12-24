@@ -1,0 +1,245 @@
+{
+  "baseline_commit": "ba4c231d3b387919cc3b82eb91af324dc8a40e2e",
+  "branch": "deep-study-paper1-reproducibility",
+  "python": "3.10.20",
+  "versions": {
+    "numpy": "2.2.5",
+    "scipy": "1.15.3",
+    "matplotlib": "3.10.9"
+  },
+  "default_scripts": {
+    "B1_larmor_phase.py": {
+      "baseline_note": "deep-study/paper1/B1_larmor_phase.md",
+      "baseline_note_sha256": "a8ba9035f2bb007e9da4d7302e33a3f235109942668fe0ae5085be735d2234d5",
+      "stdout_matches_baseline_example": true,
+      "stdout": "0.015514037795505151 27.925268031909273 74.07407407407408"
+    },
+    "B2_ramsey_measurement.py": {
+      "baseline_note": "deep-study/paper1/B2_ramsey_measurement.md",
+      "baseline_note_sha256": "76ddd4b52f693e7a3c02397485c86b4d0f17750ebdb5e1e23860d794b47fec83",
+      "stdout_matches_baseline_example": true,
+      "stdout": "[744 751 256 249] 0.799538634987202 0.7995405618126729"
+    },
+    "B3_phase_wrapping.py": {
+      "baseline_note": "deep-study/paper1/B3_phase_wrapping.md",
+      "baseline_note_sha256": "9f3c729c6adda308764bd201676d0e75cf0f66027c3f41d499d64618a01daeb0",
+      "stdout_matches_baseline_example": true,
+      "stdout": "[-3.12799265  0.71681469 -1.56637061] [1 1 2] [0 0 1] 1\n[-3.84480735  0.          4.        ] [-3.84480735  0.          4.        ]"
+    },
+    "B4_identifiability.py": {
+      "baseline_note": "deep-study/paper1/B4_identifiability.md",
+      "baseline_note_sha256": "37ec7b4aa9e699feb84261a9fabf39ceb4f7fda38814d90d463e1514df707dfa",
+      "stdout_matches_baseline_example": true,
+      "stdout": "long 0.04993761694389223 [1.41377238 0.03532225] 40.02498439450079\nlinked 0.6344161798746029 [1.33153733 0.47645392] 2.79468229060826\nscaled correction 0.04993761694389224 [1.41377238 0.03532225] 40.02498439450079"
+    },
+    "B5_beam_search.py": {
+      "baseline_note": "deep-study/paper1/B5_beam_search.md",
+      "baseline_note_sha256": "c23e807fb071178ead8f90dee49d0a33f6ceddb01c484acf796914ca01b7dcae",
+      "stdout_matches_baseline_example": true,
+      "stdout": "[1.  0.5] [1.  0.5]\n[ 4.76991118 -3.26991118] [1.  0.5]"
+    },
+    "B6_likelihood_optimization.py": {
+      "baseline_note": "deep-study/paper1/B6_likelihood_optimization.md",
+      "baseline_note_sha256": "d12ad0c58ee7e9d7e24b7c24129cf917eb775af6fc2969ffd1cb4568a0802e5f",
+      "stdout_matches_baseline_example": true,
+      "stdout": "0.3 0.7995559970108738 5112.0028099357405 True\n4.0 12.0 5293.0903945304835 True\n7.0 12.0 5293.0903945304835 True\n10.0 7.938873416845788 5209.494406311469 True"
+    },
+    "B7_results_statistics.py": {
+      "baseline_note": "deep-study/paper1/B7_results_limitations.md",
+      "baseline_note_sha256": "37163bf5f00d7fdb9a9c728b3d5c7976f9b49f6936e9339866099bb7e9e3612c",
+      "stdout_matches_baseline_example": true,
+      "stdout": "0 5 0.0625\n1 12 0.00341796875\n1 17 0.00014495849609375\n0 22 4.76837158203125e-07\n2 0 0.5\n1 10 0.01171875\n0 16 3.0517578125e-05"
+    }
+  },
+  "extended_runs": {
+    "B5_beam_search.py --extended": "[1.  0.5] [1.  0.5]\n[ 4.76991118 -3.26991118] [1.  0.5]\nReconstructed example: ranked beam prefixes\n1 1 [2.9] 0\n2 1 [2.9        4.98318531] 4.339661024e-06\n2 2 [ 2.9        11.26637061] 6.999615726e-05\n3 1 [2.9        4.98318531 7.08318531] 7.16699997e-06\n3 2 [ 2.9        11.26637061 19.64955592] 7.28234962e-05\n4 1 [2.9        4.98318531 7.08318531 9.18318531] 7.16699997e-06\n4 2 [ 2.9         4.98318531  7.08318531 15.46637061] 0.394791343",
+    "B6_likelihood_optimization.py --extended": "0.3 0.7995559970108738 5112.0028099357405 True\n4.0 12.0 5293.0903945304835 True\n7.0 12.0 5293.0903945304835 True\n10.0 7.938873416845788 5209.494406311469 True\nNew educational example: candidate pair, start, fit, penalized NLL, success\n(0, 0) [0.84626092 0.0258624 ] [0.80148465 0.28102751] 20448.58549546899 True\n(0, 1) [1.72927337 1.88456712] [12.  2.] 22342.937020136822 True\n(1, 0) [ 2.567516   -0.84266537] [2.39218965 0.71499689] 22084.77649024893 True\n(1, 1) [3.45052845 1.01603935] [12.  2.] 22342.937020136822 True"
+  },
+  "tests_passed": 23,
+  "original_unit_markdown_preserved": 7,
+  "original_svg_preserved": 35,
+  "inherited_svg_xml_errors": [
+    {
+      "path": "deep-study/paper1/figures/B1-02_bloch.svg",
+      "error": "duplicate attribute: line 1, column 959"
+    }
+  ],
+  "generated_figures": {
+    "outputs/figures/B1-01_zeeman_new_educational.svg": {
+      "sha256": "1733fe021db1383a268e84a01bed02d87295e40eb92477da87a200d217b2eeac",
+      "classification": "new_educational",
+      "verification_level": "analytic",
+      "same_bytes_on_fresh_generation": true,
+      "same_bytes_as_original": false
+    },
+    "outputs/figures/B1-02_bloch_new_educational.svg": {
+      "sha256": "62d565e828077fbc307b7083edadada064deba4713948a8d45552673b7ac9a69",
+      "classification": "new_educational",
+      "verification_level": "analytic",
+      "same_bytes_on_fresh_generation": true,
+      "same_bytes_as_original": false
+    },
+    "outputs/figures/B1-03_field_profile_new_educational.svg": {
+      "sha256": "db09f03b65260ad305c23fe92940e0334c414d12b4ca7d325c52998146d9439a",
+      "classification": "new_educational",
+      "verification_level": "example_rerun",
+      "same_bytes_on_fresh_generation": true,
+      "same_bytes_as_original": false
+    },
+    "outputs/figures/B1-04_round_trip_new_educational.svg": {
+      "sha256": "84d6605cad40729f1cd80ea7a9ec9b31f0837e205bfb3226543c706636b4e5d7",
+      "classification": "new_educational",
+      "verification_level": "example_rerun",
+      "same_bytes_on_fresh_generation": true,
+      "same_bytes_as_original": false
+    },
+    "outputs/figures/B2-01_same_populations_reconstructed.svg": {
+      "sha256": "2a0fd6748b402d5d5cda38e9f1e5222f5489ce3570b1ebec0c1fd059d26836a6",
+      "classification": "reconstructed",
+      "verification_level": "analytic",
+      "same_bytes_on_fresh_generation": true,
+      "same_bytes_as_original": false
+    },
+    "outputs/figures/B2-03_ramsey_evolution_reconstructed.svg": {
+      "sha256": "473ccc850991f58ca6e5adcce4c4aca8da98c876fb87976767cc2106bf2d4eb2",
+      "classification": "reconstructed",
+      "verification_level": "analytic",
+      "same_bytes_on_fresh_generation": true,
+      "same_bytes_as_original": false
+    },
+    "outputs/figures/B2-04_quadratures_new_educational.svg": {
+      "sha256": "cec0294fce729b1322116465b37879bf588e7a3b1aac7330ce3cfca3eb1c90b8",
+      "classification": "new_educational",
+      "verification_level": "analytic",
+      "same_bytes_on_fresh_generation": true,
+      "same_bytes_as_original": false
+    },
+    "outputs/figures/B2-05_readout_reconstructed.svg": {
+      "sha256": "a0b181e64fc2f5cbc155e5c7f09a6f80e5aab9c9961febb3d432a7e08ea83e1e",
+      "classification": "reconstructed",
+      "verification_level": "analytic",
+      "same_bytes_on_fresh_generation": true,
+      "same_bytes_as_original": false
+    },
+    "outputs/figures/B3-01_phase_wrapping_reconstructed.svg": {
+      "sha256": "f9a870630a8bda4b801ff21574f122e062daa9effe38634c294ec8ad5f227cb5",
+      "classification": "reconstructed",
+      "verification_level": "analytic",
+      "same_bytes_on_fresh_generation": true,
+      "same_bytes_as_original": false
+    },
+    "outputs/figures/B3-02_branch_cut_circle_reconstructed.svg": {
+      "sha256": "c723753208b0233c90e84f01534435176ba5895f23af73087f4297849a08a788",
+      "classification": "reconstructed",
+      "verification_level": "analytic",
+      "same_bytes_on_fresh_generation": true,
+      "same_bytes_as_original": false
+    },
+    "outputs/figures/B3-03_transfer_ambiguity_reconstructed.svg": {
+      "sha256": "59fdcad2ec717b0ec978520ddbb88f0e682e0982158ab66d9c8d2ff6a2846765",
+      "classification": "reconstructed",
+      "verification_level": "example_rerun",
+      "same_bytes_on_fresh_generation": true,
+      "same_bytes_as_original": false
+    },
+    "outputs/figures/B3-04_common_offset_new_educational.svg": {
+      "sha256": "8615358166b427708134ec903093c14c61f8d33fcc20f28a441d25a1137c3f5d",
+      "classification": "new_educational",
+      "verification_level": "example_rerun",
+      "same_bytes_on_fresh_generation": true,
+      "same_bytes_as_original": false
+    },
+    "outputs/figures/B4-01_identifiability_reconstructed.svg": {
+      "sha256": "01d100f0000877897228634f03c7db972e331fd250964fd737bdfa0bf4fa6361",
+      "classification": "reconstructed",
+      "verification_level": "analytic",
+      "same_bytes_on_fresh_generation": true,
+      "same_bytes_as_original": false
+    },
+    "outputs/figures/B4-03_projection_new_educational.svg": {
+      "sha256": "62db7de47046f13b61394f9aa20ecc6ab5146bd6064783897da1466cbd2ee35f",
+      "classification": "new_educational",
+      "verification_level": "example_rerun",
+      "same_bytes_on_fresh_generation": true,
+      "same_bytes_as_original": false
+    },
+    "outputs/figures/B4-04_singular_values_new_educational.svg": {
+      "sha256": "8d09198e6e9d228dd7e014473efad46a089cbb66af55aae3a8a1e1e4ad67857d",
+      "classification": "new_educational",
+      "verification_level": "example_rerun",
+      "same_bytes_on_fresh_generation": true,
+      "same_bytes_as_original": false
+    },
+    "outputs/figures/B4-05_timing_structure_reconstructed.svg": {
+      "sha256": "3ac99ec73c8149356d003b7367dd36b2b541cbcf4dfa529c26f1d40d91cf6d76",
+      "classification": "reconstructed",
+      "verification_level": "reported_values_only",
+      "same_bytes_on_fresh_generation": true,
+      "same_bytes_as_original": false
+    },
+    "outputs/figures/B5-02_beam_example_reconstructed.svg": {
+      "sha256": "b1785340f7c7439be2f13b6d472e18eb4e9b530928cdbfdb7838583d1758324c",
+      "classification": "reconstructed",
+      "verification_level": "example_rerun",
+      "same_bytes_on_fresh_generation": true,
+      "same_bytes_as_original": false
+    },
+    "outputs/figures/B6-02_readout_reconstructed.svg": {
+      "sha256": "e622c6b0b6e378fe6e54ad5d25ae11839e9140d863f66b7e831aad37608bb70e",
+      "classification": "reconstructed",
+      "verification_level": "config_formula",
+      "same_bytes_on_fresh_generation": true,
+      "same_bytes_as_original": false
+    },
+    "outputs/figures/B6-05_multistart_reconstructed.svg": {
+      "sha256": "0fde90f30ec379043cc63e640b352e12e054061baf5c058cfdde5c224f1d03a6",
+      "classification": "reconstructed",
+      "verification_level": "example_rerun",
+      "same_bytes_on_fresh_generation": true,
+      "same_bytes_as_original": false
+    },
+    "outputs/figures/B7-01_realization_reconstructed.svg": {
+      "sha256": "cbfa69e7af9cb43fa897ca2087234aa512249ef214569bd651e44043e8af9c05",
+      "classification": "reconstructed",
+      "verification_level": "example_rerun",
+      "same_bytes_on_fresh_generation": true,
+      "same_bytes_as_original": false
+    },
+    "outputs/figures/B7-03_paired_table_reconstructed.svg": {
+      "sha256": "47f9a5caba2c5eacdcf3ac8a7ca8ebdd239154df901f3a5f9cf6935ddd112400",
+      "classification": "reconstructed",
+      "verification_level": "reported_arithmetic",
+      "same_bytes_on_fresh_generation": true,
+      "same_bytes_as_original": false
+    },
+    "outputs/figures/B7-04_exact_mcnemar_reconstructed.svg": {
+      "sha256": "feec618f36c6cb25fb561c3a6bff340472a5a9cbd8ffeff6a337719e52bfb75c",
+      "classification": "reconstructed",
+      "verification_level": "reported_arithmetic",
+      "same_bytes_on_fresh_generation": true,
+      "same_bytes_as_original": false
+    },
+    "outputs/figures/B7-05_search_audit_reconstructed.svg": {
+      "sha256": "1f1f823c228ccd75f3ba16376d32bf57c3a1a5e985448cd2ca0acc39a6346f5a",
+      "classification": "reconstructed",
+      "verification_level": "reported_values_only",
+      "same_bytes_on_fresh_generation": true,
+      "same_bytes_as_original": false
+    },
+    "outputs/figures/B7-06_initializer_results_reconstructed.svg": {
+      "sha256": "6b696e2b9de8c3b984586243b574d5c932816adadb7d2b17cf5320c897947d9b",
+      "classification": "reconstructed",
+      "verification_level": "reported_values_only",
+      "same_bytes_on_fresh_generation": true,
+      "same_bytes_as_original": false
+    },
+    "outputs/figures/B7-07_coverage_strata_reconstructed.svg": {
+      "sha256": "53056834dcfe2448760900e31f73df4610631dc7aef8af9b7fc083a9f69a4ece",
+      "classification": "reconstructed",
+      "verification_level": "reported_arithmetic",
+      "same_bytes_on_fresh_generation": true,
+      "same_bytes_as_original": false
+    }
+  },
+  "full_research_benchmarks_run": false
+}

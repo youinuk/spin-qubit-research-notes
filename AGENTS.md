@@ -1,9 +1,9 @@
 # AGENTS — Research notes
 
-- Read the root README and CURRENT_STATE before editing. Keep one of each management document at the repository root. Use descriptive run or verification files for computational packages, not duplicate management documents.
-- Use Korean explanatory text, English technical terminology and code, clear equations and units, neutral conceptual questions and exercises. Preserve stable A–F identifiers.
-- Organize by scientific topic: detailed notes, review summaries, figures, executable code and tests. Avoid duplicated academic text; link to standard theory and original research releases where appropriate.
-- Verify exact source versions and distinguish theoretical derivations, educational examples, reported results, executed numerical checks and full research reproduction. Preserve evidence boundaries and original frozen research artifacts.
-- Include meaningful numerical tests, dependency declarations, provenance and figure generation where appropriate. Check relative links and SVG validity; do not claim a test was run without execution evidence.
-- Exclude personal information, private communications, unpublished/restricted research, unauthorized third-party material, secrets and private metadata from public commits. Use only approved source material and confirm redistribution rights.
-- Maintain CURRENT_STATE for documentation progress and next tasks. Use focused commits or pull requests and record verification outcomes and unresolved limitations in GitHub.
+- Read root README and CURRENT_STATE before editing. Keep exactly one of each README.md, AGENTS.md and CURRENT_STATE.md in the root; use RUN.md for code-specific run instructions.
+- Write in Korean with English technical terminology, equations, units and neutral conceptual questions, exercises and solutions. Preserve stable A–F identifiers. Keep detailed notes, topic review summaries, figures and code together.
+- Maintain a single canonical academic copy. Standard theory belongs in the theory repository; original research repositories and frozen releases remain read-only.
+- Inspect exact manuscript and code version before implementation claims. Distinguish educational examples, recovered snippets, reconstructed figures, reported arithmetic, executed calculations and full benchmark reproduction. Diagnostic spin–valley ansätze are not microscopic Hamiltonians.
+- Include executable examples, meaningful tests, figure generation, provenance and verification. Preserve legacy assets and write regenerated figures separately. Verify paths, XML, equations and numerical outputs. Do not claim an execution without evidence.
+- Public-release gate: exclude personal records, raw conversations, learner answers and evaluations, confidential referee material, unpublished/restricted results, private metadata and unauthorized third-party material. Review text, code, figure metadata, manifests, rights and Git history. Use fresh independent history for approved files only.
+- Use one coherent branch/PR per batch, root CURRENT_STATE for document status and next task. Report results and blockers in GitHub; brief chat only.
