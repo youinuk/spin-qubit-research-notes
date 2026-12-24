@@ -1,0 +1,12 @@
+test_boundary_projected_residual (test_D5_inverse_problem_map.TestD5.test_boundary_projected_residual) ... ok
+test_conjugation (test_D5_inverse_problem_map.TestD5.test_conjugation) ... ok
+test_gradient (test_D5_inverse_problem_map.TestD5.test_gradient) ... ok
+test_grid_scalar_agreement (test_D5_inverse_problem_map.TestD5.test_grid_scalar_agreement) ... ok
+test_prior_completion (test_D5_inverse_problem_map.TestD5.test_prior_completion) ... ok
+test_profile_decreases_and_stationary (test_D5_inverse_problem_map.TestD5.test_profile_decreases_and_stationary) ... ok
+test_radius (test_D5_inverse_problem_map.TestD5.test_radius) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 30.590s
+
+OK

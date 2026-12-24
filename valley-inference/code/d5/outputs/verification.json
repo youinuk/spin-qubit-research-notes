@@ -1,0 +1,12 @@
+{
+  "python": "3.13.18",
+  "numpy": "2.3.5",
+  "matplotlib": "3.10.8",
+  "svg_sha256": {
+    "D5-01_profile_landscape.svg": "5f993c8459155b8b1645cd4c34d0fdc507b851c3cbf9d10f287c3e6d9ae05d95",
+    "D5-02_energy_comparison.svg": "a4a4cfcc52b22c0e5cb52ac758d968b9c08833ae108036ed07754f86f487e6be"
+  },
+  "svg_xml_pass": true,
+  "regeneration_match": true,
+  "tests_passed": 7
+}
