@@ -1,0 +1,5 @@
+id,classification,source,verification_level,path
+D5_inverse_problem_map.py,new_educational,Gaussian conditioning and constrained two-node objective,unit_tests_and_grid_diagnostic,D5_inverse_problem_map.py
+generate_figures.py,new_educational,synthetic two-node calculations,repeat_generation,generate_figures.py
+D5-01_profile_landscape.svg,new_educational,synthetic energy landscape,repeat_generation,../../figures/D5-01_profile_landscape.svg
+D5-02_energy_comparison.svg,new_educational,synthetic energy comparison,repeat_generation,../../figures/D5-02_energy_comparison.svg
