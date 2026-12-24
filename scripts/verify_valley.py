@@ -1,4 +1,4 @@
-"""Build D-3/D-4/D-5 educational outputs in isolated directories, then check or publish explicit files."""
+"""Build D-3 through D-6 educational outputs in isolated directories, then check or publish explicit files."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -18,8 +18,9 @@ EXPECTED = {
     "d3": ["D3-01_landscape_symmetries.svg","D3-02_dynamics_comparison.svg","D3-03_folded_candidates.svg"],
     "d4": ["D4-01_gp_prior.svg","D4-02_conditioning.svg","D4-03_innovations.svg"],
     "d5": ["D5-01_profile_landscape.svg","D5-02_energy_comparison.svg"],
+    "d6": ["D6-01_beam_budget.svg","D6-02_sign_paths.svg"],
 }
-MAIN = {"d3":"D3_global_symmetry.py","d4":"D4_gaussian_process.py","d5":"D5_inverse_problem_map.py"}
+MAIN = {"d3":"D3_global_symmetry.py","d4":"D4_gaussian_process.py","d5":"D5_inverse_problem_map.py","d6":"D6_beam_search.py"}
 def digest(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 def execute(args, cwd):
