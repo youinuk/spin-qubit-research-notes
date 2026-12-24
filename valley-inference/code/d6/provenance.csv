@@ -1,0 +1,5 @@
+id,classification,source,verification_level,path
+D6_beam_search.py,new_educational,D4 fixed-lag innovation and synthetic counterexample,enumeration_DP_and_unit_tests,D6_beam_search.py
+generate_figures.py,new_educational,synthetic discrete search example,repeat_generation,generate_figures.py
+D6-01_beam_budget.svg,new_educational,synthetic beam sweep,repeat_generation,../../figures/D6-01_beam_budget.svg
+D6-02_sign_paths.svg,new_educational,synthetic fixed-angle sign paths,repeat_generation,../../figures/D6-02_sign_paths.svg
