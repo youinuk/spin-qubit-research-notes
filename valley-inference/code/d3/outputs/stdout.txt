@@ -1,0 +1,16 @@
+   1 reference            3.11005488351e-07 norm=1
+   1 global_conjugation   3.11005488351e-07 norm=1
+   1 global_rotation      3.11005488357e-07 norm=1
+   1 local_reflection     1.13770076792e-07 norm=1
+ 5.6 reference            6.81667917319e-05 norm=1
+ 5.6 global_conjugation   6.81667917319e-05 norm=1
+ 5.6 global_rotation      6.81667917318e-05 norm=1
+ 5.6 local_reflection     7.91690849023e-05 norm=1
+  10 reference            0.00250424633087 norm=1
+  10 global_conjugation   0.00250424633087 norm=1
+  10 global_rotation      0.00250424633087 norm=1
+  10 local_reflection     0.00174154236117 norm=1
+  20 reference            0.0362751757456 norm=1
+  20 global_conjugation   0.0362751757456 norm=1
+  20 global_rotation      0.0362751757456 norm=1
+  20 local_reflection     0.0110003557081 norm=1

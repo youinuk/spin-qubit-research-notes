@@ -1,0 +1,12 @@
+test_convergence_and_norm (test_D3_global_symmetry.TestD3.test_convergence_and_norm) ... ok
+test_dynamics_global_invariance (test_D3_global_symmetry.TestD3.test_dynamics_global_invariance) ... ok
+test_local_difference (test_D3_global_symmetry.TestD3.test_local_difference) ... ok
+test_observation_symmetries (test_D3_global_symmetry.TestD3.test_observation_symmetries) ... ok
+test_spectrum (test_D3_global_symmetry.TestD3.test_spectrum) ... ok
+test_unitary_conjugation (test_D3_global_symmetry.TestD3.test_unitary_conjugation) ... ok
+test_unitary_rotation (test_D3_global_symmetry.TestD3.test_unitary_rotation) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.222s
+
+OK

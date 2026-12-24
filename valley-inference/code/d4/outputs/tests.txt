@@ -1,0 +1,12 @@
+test_condition_covariance (test_D4_gaussian_process.TestD4.test_condition_covariance) ... ok
+test_condition_scalar (test_D4_gaussian_process.TestD4.test_condition_scalar) ... ok
+test_correlated_noise_not_identical (test_D4_gaussian_process.TestD4.test_correlated_noise_not_identical) ... ok
+test_full_innovation (test_D4_gaussian_process.TestD4.test_full_innovation) ... ok
+test_kernel_scale (test_D4_gaussian_process.TestD4.test_kernel_scale) ... ok
+test_lag (test_D4_gaussian_process.TestD4.test_lag) ... ok
+test_noise_limits (test_D4_gaussian_process.TestD4.test_noise_limits) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.028s
+
+OK

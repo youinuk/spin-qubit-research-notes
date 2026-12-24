@@ -1,0 +1,13 @@
+{
+  "python": "3.13.18",
+  "numpy": "2.3.5",
+  "matplotlib": "3.10.8",
+  "svg_sha256": {
+    "D4-01_gp_prior.svg": "fd9a1c29cc6305d98bbf2746320d4f45ebb922052f31f9c972c9c1a67a51fdc6",
+    "D4-02_conditioning.svg": "79b664d82c2e8415596c28aa3455e97fbc955660f6a93e5afe9c9e485cbda0f8",
+    "D4-03_innovations.svg": "12d0f65b6014e7b4f4ab9d12e5ac4e8d5667b0a5cc3120e49a7189d2fb0d9948"
+  },
+  "svg_xml_pass": true,
+  "regeneration_match": true,
+  "tests_passed": 7
+}
