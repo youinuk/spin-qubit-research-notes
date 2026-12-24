@@ -113,6 +113,15 @@ $$
 
 $r=(2,2)$ µeV, $H=I/2$, $\mathbf y=(0.3,-0.1)$, noise std 0.1을 사용한다. 먼저 independent noise $R=0.01I$와 correlated noise $R=0.01\begin{pmatrix}1&0.8\\0.8&1\end{pmatrix}$를 비교한다. [실행 코드](code/d4/D4_gaussian_process.py)는 각각 $S,m,C$를 출력하고 posterior covariance가 symmetric PSD이며 prior covariance보다 PSD 순서에서 작거나 같음을 검사한다.
 
+실행 결과 (평균 단위 µeV, 공분산 고유값 단위 µeV²):
+
+| Noise correlation | 조건부 평균 $m_1,m_2$ | $C_{\rm Re}$ 고유값 (오름차순) |
+| --- | --- | --- |
+| 0 | 0.558230, −0.167947 | 0.036309, 0.039028 |
+| 0.8 | 0.583450, −0.200608 | 0.007841, 0.068912 |
+
+[전체 수치 결과](code/d4/outputs/D4_examples.json). 한 eigen-direction에서는 더 좁아지고 다른 방향에서는 더 넓어지는 것을 확인할 수 있다.
+
 Correlation $\rho=0.8$이면 평균 방향의 noise variance는 독립 경우의 1.8배, 차분 방향은 0.2배이다. 따라서 각각의 정보량이 달라진다. 이것은 관측 noise correlation이 주어졌다는 조건부 계산이며 실제 장치의 noise covariance를 측정한 것이 아니다.
 
 ## D-4.7. 허수부의 fixed-lag GP innovation
@@ -137,6 +146,8 @@ $$
 ![Full and fixed-lag innovation weights](figures/D4-03_innovations.svg)
 
 *그림 D4-3. 교육용 SE covariance에서 full recursion과 lag-3 recursion의 innovation matrix 및 특정 sign path의 energy를 비교한다. 원래 연구의 lag-12 solver를 재현한 것이 아니다.*
+
+실행 예제의 full innovation energy와 direct solve energy는 각각 0.45564081338017626, 0.4556408133801761로 일치한다. lag-3 energy는 0.536190325139909로 다르다. 이는 유한 lag가 정확한 SE prior의 energy를 일반적으로 유지하지 않음을 보여 주는 합성 예제이다.
 
 이 representation은 이전 부호 선택에 따라 다음 $v_j$의 innovation penalty가 달라지는 이유를 설명한다. Beam search 및 joint MAP에서 이 구조를 사용할 수 있지만 finite lag와 beam budget은 독립된 근사이다.
 
