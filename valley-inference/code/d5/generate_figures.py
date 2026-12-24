@@ -12,9 +12,10 @@ def generate(out):
     rows=compare()
     r,m,C,K=example()
     fig,axes=plt.subplots(1,2,figsize=(9.6,4.4),layout="constrained",sharex=True,sharey=True)
-    for ax,row in zip(axes,rows):
-        t,E=grid_energy(np.array(row["sign"]),r,m,C,K)
-        im=ax.contourf(t,t,E,levels=np.linspace(0,max(200,float(E.max())),32),cmap="viridis")
+    grids=[grid_energy(np.array(row["sign"]),r,m,C,K) for row in rows]
+    levels=np.linspace(0,max(float(E.max()) for _,E in grids),40)
+    for ax,row,(t,E) in zip(axes,rows,grids):
+        im=ax.contourf(t,t,E,levels=levels,cmap="viridis")
         ax.plot(*row["plugin_phi"],"wo",markeredgecolor="black",label="plug-in")
         ax.plot(*row["profile_phi"],"r*",markersize=11,label="profile")
         ax.set(title=str(row["sign"]),xlabel="Folded angle 1 (rad)",aspect="equal")

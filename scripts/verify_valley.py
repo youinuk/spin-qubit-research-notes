@@ -1,4 +1,4 @@
-"""Build D-3/D-4 educational outputs in isolated directories, then check or publish explicit files."""
+"""Build D-3/D-4/D-5 educational outputs in isolated directories, then check or publish explicit files."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -17,16 +17,17 @@ VAL = ROOT / "valley-inference"
 EXPECTED = {
     "d3": ["D3-01_landscape_symmetries.svg","D3-02_dynamics_comparison.svg","D3-03_folded_candidates.svg"],
     "d4": ["D4-01_gp_prior.svg","D4-02_conditioning.svg","D4-03_innovations.svg"],
+    "d5": ["D5-01_profile_landscape.svg","D5-02_energy_comparison.svg"],
 }
-MAIN = {"d3":"D3_global_symmetry.py","d4":"D4_gaussian_process.py"}
+MAIN = {"d3":"D3_global_symmetry.py","d4":"D4_gaussian_process.py","d5":"D5_inverse_problem_map.py"}
 def digest(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 def execute(args, cwd):
     r=subprocess.run([sys.executable,*args],cwd=cwd,check=True,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
     print(r.stdout,end="")
     return r.stdout
-def verify(write=False):
-    for unit in ("d3","d4"):
+def verify(write=False, units=None):
+    for unit in (units or EXPECTED):
         base=VAL/"code"/unit
         with tempfile.TemporaryDirectory() as tmp:
             work=Path(tmp)
@@ -46,7 +47,7 @@ def verify(write=False):
                 if hashes[name]!=digest(work/"second"/name):
                     raise AssertionError("nonreproducible SVG: "+name)
             result={"python":platform.python_version(),"numpy":np.__version__,"matplotlib":matplotlib.__version__,
-                    "svg_sha256":hashes,"svg_xml_pass":True,"regeneration_match":True,"tests_passed":7}
+                    "svg_sha256":hashes,"svg_xml_pass":True,"regeneration_match":True,"tests_passed":int(__import__("re").search(r"Ran (\d+) tests?", tests).group(1))}
             if unit=="d3":
                 import csv
                 rows=list(csv.DictReader((data/"D3_probabilities.csv").open()))
@@ -76,5 +77,7 @@ def verify(write=False):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("--write",action="store_true",help="Replace only D3/D4 generated outputs after passing tests")
-    verify(p.parse_args().write)
+    p.add_argument("--write",action="store_true",help="Replace generated outputs for selected units after passing tests")
+    p.add_argument("--unit", choices=list(EXPECTED), action="append")
+    args=p.parse_args()
+    verify(args.write, args.unit)

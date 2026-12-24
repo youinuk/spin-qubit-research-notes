@@ -4,7 +4,7 @@ Physics, numerical methods, and reproducible research in semiconductor spin qubi
 
 Korean explanations with English technical terms and code. Learn the physics, derive the equations, run the educational examples, then examine the scope and limits of the research claims.
 
-**Release status:** Private editorial review before public release. Some manuscript-specific results and research implementation details still require author clearance.
+**Scope and status:** An independent, evolving research and educational resource. Manuscript-specific results are identified as reported draft results, not peer-reviewed findings. Educational scripts and plots are not full research reproductions. Third-party materials remain subject to their original rights.
 
 ## Start here
 
@@ -45,8 +45,8 @@ Related public research: [spin-valley_model](https://github.com/youinuk/spin-val
 - [D-2 g-factor and valley phase](valley-inference/D2_g_factor.md)
 - [D-3 Global symmetry and local reflection](valley-inference/D3_global_symmetry.md) · [Run examples](valley-inference/code/d3/RUN.md)
 - [D-4 Gaussian processes and covariance](valley-inference/D4_gaussian_process.md) · [Run examples](valley-inference/code/d4/RUN.md)
-- D-5 Inverse problems and MAP estimation (next)
-- D-6 Beam search and multimodal inference
+- [D-5 Inverse problems and MAP estimation](valley-inference/D5_inverse_problem_map.md) · [Run examples](valley-inference/code/d5/RUN.md)
+- D-6 Beam search and multimodal inference (next)
 - D-7 Hessian and constrained Laplace approximation
 - D-8 Valley dynamics and posterior propagation
 - D-9 Implementation, verification and limitations
