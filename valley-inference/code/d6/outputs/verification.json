@@ -1,0 +1,12 @@
+{
+  "python": "3.13.18",
+  "numpy": "2.3.5",
+  "matplotlib": "3.10.8",
+  "svg_sha256": {
+    "D6-01_beam_budget.svg": "fdd0f08130fdfca9660e6322af641fb8e043baa060a7225ee7a9edc0b6ba6cbd",
+    "D6-02_sign_paths.svg": "3a53271145250dea826e543acbe1af46b796d8ebf04755669e7a411897623a55"
+  },
+  "svg_xml_pass": true,
+  "regeneration_match": true,
+  "tests_passed": 8
+}

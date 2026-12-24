@@ -1,0 +1,13 @@
+test_conjugation (test_D6_beam_search.TestD6.test_conjugation) ... ok
+test_dp_random_fixed_angles (test_D6_beam_search.TestD6.test_dp_random_fixed_angles) ... ok
+test_energy_factorization (test_D6_beam_search.TestD6.test_energy_factorization) ... ok
+test_exact_dp_and_full_beam (test_D6_beam_search.TestD6.test_exact_dp_and_full_beam) ... ok
+test_invalid_lag (test_D6_beam_search.TestD6.test_invalid_lag) ... ok
+test_narrow_beam_counterexample (test_D6_beam_search.TestD6.test_narrow_beam_counterexample) ... ok
+test_reflection_descent (test_D6_beam_search.TestD6.test_reflection_descent) ... ok
+test_width_validation (test_D6_beam_search.TestD6.test_width_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.088s
+
+OK
