@@ -1,0 +1,3 @@
+# D-4 verification
+
+New educational material. The calculation implements the zero-mean linear Gaussian conditioning equations and ordered full/finite-lag innovation factorization. Tests cover the analytic scalar posterior, covariance PSD and prior reduction, noise limits, full-factor equivalence, finite lag and correlated-noise differences. Actual run results and generated hashes are in [outputs/verification.json](outputs/verification.json) and [outputs/tests.txt](outputs/tests.txt). No research archive, experimental covariance, original lag-12 solver or benchmark has been reproduced. The manuscript's reported scale sensitivity is kept separate from this toy example.

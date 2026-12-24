@@ -1,0 +1,6 @@
+id,classification,source,verification_level,path
+D4_gaussian_process.py,new_educational,Gaussian conditioning and fixed-lag recursion,analytic_and_unit_tests,D4_gaussian_process.py
+generate_figures.py,new_educational,synthetic SE GP and noise covariance,repeat_generation,generate_figures.py
+D4-01_gp_prior.svg,new_educational,synthetic SE prior sample,repeat_generation,../../figures/D4-01_gp_prior.svg
+D4-02_conditioning.svg,new_educational,synthetic linear Gaussian example,repeat_generation,../../figures/D4-02_conditioning.svg
+D4-03_innovations.svg,new_educational,synthetic full versus lag3 innovation matrix,repeat_generation,../../figures/D4-03_innovations.svg
