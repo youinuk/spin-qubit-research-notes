@@ -1,10 +1,14 @@
-## B-4. 식별 가능성 및 응답 공간 투영 (identifiability, response-space projection)
+# B-4. 식별 가능성 및 응답 공간 투영 (identifiability, response-space projection)
+
+**선행 지식 / Prerequisites:** [B-3](B3_phase_wrapping.md), 선형대수 기초
+
+**핵심 결론 / Takeaway:** 응답 열공간의 근접성은 연속 식별 문제이며 이산 후보 탐색과 별개이다.
 
 **핵심 질문:** winding 후보가 맞아도 profile scale을 정확히 추정하기 어려운 이유는? 타이밍 제약의 구조적인 효과와 유한 탐색/초기화 효과는 왜 구별해야 하는가?
 
-**근거:** \`pra_r7.pdf\` Sec. II.B, III.A–B, IV.A–B, V. 원고 보고값과 일반 선형대수 유도 및 교육용 예제를 구별한다. E0 원본 설계행렬 및 진단 코드에 직접 접근하지 못했으므로, 보고된 residual과 condition number를 독립 재현했다고 주장하지 않는다.
+**근거:** `pra_r7.pdf` Sec. II.B, III.A–B, IV.A–B, V. 원고 보고값과 일반 선형대수 유도 및 교육용 예제를 구별한다. E0 원본 설계행렬 및 진단 코드에 직접 접근하지 못했으므로, 보고된 residual과 condition number를 독립 재현했다고 주장하지 않는다.
 
-### B-4.1. 식별 가능성의 기본 개념
+## B-4.1. 식별 가능성의 기본 개념
 
 $y=a+b=10$만 관측하면 $(a,b)=(3,7),(5,5),(8,2)$ 등이 모두 가능하다. 반면 $y_1=a+b$, $y_2=a-b$를 함께 관측하면 두 파라미터를 구별할 수 있다.
 
@@ -14,7 +18,7 @@ $y=a+b=10$만 관측하면 $(a,b)=(3,7),(5,5),(8,2)$ 등이 모두 가능하다.
 
 $y_1=a+b$, $y_2=a+1.001b$는 유일한 해를 가지지만 $b=(y_2-y_1)/0.001$이므로 작은 관측 오차에 민감하다. 이러한 약한 식별 가능성은 B-3의 이산적 integer ambiguity와 다르다. 여기서는 일단 위상을 올바르게 풀었다고 가정해도 연속 파라미터가 잘 구별되지 않는 상황을 다룬다.
 
-### B-4.2. Paper 1의 설계행렬
+## B-4.2. Paper 1의 설계행렬
 
 고정된 nuisance 기여를 분리한 구조를
 
@@ -49,7 +53,7 @@ $
 
 따라서 길이가 0인 경로에서는 보정이 0이다. 실제 `mixed_duration.py L224–254` (R8 source reference; access not assumed)는 profile integral에 $\delta x$를 적용하고 별도 nuisance offset $o_r=2\pi\,10^{-3}\delta f\,t_r$ (MHz, ns)를 계산한다. 위상 모델은 $\boldsymbol\theta=\mathbf o+X\boldsymbol\beta$이고 판독 기준 $\phi_0$는 확률 계산에서 추가한다. 기존 E0 수치 재현은 아직 하지 않았다.
 
-### B-4.3. 보정 부분공간과 직교 투영
+## B-4.3. 보정 부분공간과 직교 투영
 
 $F$의 열들이 span하는 $\mathcal C(F)$는 보정 계수의 모든 선형결합으로 만들 수 있는 응답 집합이다. 직교 투영은
 
@@ -73,7 +77,7 @@ $$
 
 만 남는다. 이것이 약한 연속 식별 가능성의 원인이다.
 
-### B-4.4. E0의 projection residual
+## B-4.4. E0의 projection residual
 
 $$
 \boxed{\rho=\frac{\|(I-P_F)\mathbf A\|_2}{\|\mathbf A\|_2}}
@@ -83,7 +87,7 @@ $$
 
 Residual은 파라미터 오차율, 관측 정보 비율, 실패 확률이 아니다. 정규화된 Euclidean response-space 거리다. $\rho=0$이면 해당 scale 방향의 구조적 중복을 나타내고, $\rho=1$이면 보정 부분공간과 직교한다. 후자의 경우에도 다른 보정 계수들의 식별 문제나 wrapping 모호성은 남을 수 있다.
 
-### B-4.5. Singular value decomposition과 condition number
+## B-4.5. Singular value decomposition과 condition number
 
 설계행렬의 SVD는
 
@@ -110,7 +114,7 @@ Paper 1의 값은 **열을 정규화한 augmented design**의 condition number�
 
 원고 Sec. IV.A의 long-duration 값은 $\kappa_2(X_n)=190.35$이다. Residual은 특정 profile 열과 correction 부분공간의 관계, condition number는 전체 정규화 설계행렬의 가장 강하고 약한 방향의 비이다. 두 진단값은 관련되지만 동일하지 않다.
 
-### B-4.6. 왜 mixed-duration과 timing constraint가 도움이 될 수 있는가?
+## B-4.6. 왜 mixed-duration과 timing constraint가 도움이 될 수 있는가?
 
 원고는 같은 train/validation endpoints의 long·short duration 가족을 사용하고, 다섯 보정 계수를 공유한다. 고정 nuisance 기여를 분리한 구조적 설명은
 
@@ -166,7 +170,7 @@ $$
 
 가 되어 앞의 차분에서도 $\mathbf c$가 사라지지 않는다. 이 단순한 블록 구조는 원고의 parameterization sensitivity를 설명한다. 실제 주파수 프로파일 오차가 시간 적분으로 누적된다면 보정 위상도 이동 시간에 비례하는 모델이 물리적으로 가능하다. 따라서 shared duration-independent correction에서 확인한 개선을 일반적 물리 법칙으로 해석하지 않는다. 어떤 보정 구조가 실제 오차를 반영하는지는 별도 검증 대상이다.
 
-### B-4.7. NumPy 예제 (교육용, 실제 실행 확인)
+## B-4.7. NumPy 예제 (교육용, 실제 실행 확인)
 
 $\mathbf A=(1,0.05)^\top$, $F=(1,0)^\top$를 예시로 사용한다. 투영 성분은 $(1,0)^\top$, 직교 성분은 $(0,0.05)^\top$이므로 $\rho=0.05/\sqrt{1+0.05^2}\simeq0.0499376$이다.
 
@@ -209,7 +213,7 @@ for name, a, f in [
 
 Python/NumPy로 동일한 예제의 projection, column normalization, SVD 및 condition 계산을 실행해 확인했다. 위 코드는 교육용 full-rank/nonzero-column 예제이다. 일반 구현은 zero column, rank deficiency, singular-value tolerance 및 사용한 weighting을 명시해야 한다. $r=0.1$ 등은 가상의 값이며 E0 진단을 재현하지 않는다.
 
-### B-4.8. 구조적 식별 가능성과 최적화 실패는 별개다
+## B-4.8. 구조적 식별 가능성과 최적화 실패는 별개다
 
 - **Discrete ambiguity:** 같은 Ramsey 확률을 만드는 정수 winding 후보.
 - **Weak continuous identifiability:** scale 응답을 correction이 거의 재현하여 서로 구별하기 어려움.
@@ -221,7 +225,7 @@ B-3의 anchor-aware initializer는 이산적 공통 오프셋에 대한 시작�
 
 참고로 독립 Bernoulli 모델의 국소 Fisher information은 $J^\top WJ$ 형태로 쓸 수 있고, $J$를 phase design으로 선택하면 $W$에는 accepted count와 $(\partial p/\partial\theta)^2/[p(1-p)]$가 반영된다. 이것은 별도의 가중 국소 정보 진단이지 위의 unweighted E0 projection/SVD와 동일한 값이 아니다. 자세한 likelihood와 최적화는 B-6에서 다룬다.
 
-### B-4.9. 개념 질문과 해설
+## B-4.9. 개념 질문과 해설
 
 **Q. What do you mean by weak identifiability in the transport-phase model?**
 
@@ -243,7 +247,7 @@ B-3의 anchor-aware initializer는 이산적 공통 오프셋에 대한 시작�
 
 > No. It is a genuine structural issue, but the observed failures also depend on candidate coverage, initialization, finite search, and regularization selection. Controlled changes to the numerical procedure separate those effects.
 
-### B-4.10. 복습 문제와 해설
+## B-4.10. 복습 문제와 해설
 
 1. 정수 후보가 정확하면 연속 파라미터도 정확한가? → 아니다. 서로 다른 응답 열이 거의 선형종속이면 약한 연속 식별 가능성이 남는다.
 2. $\mathbf A\in\mathcal C(F)$이면 어떻게 되는가? → scale 변화가 보정 계수 변화로 완전히 상쇄될 수 있다(추가 제약이 없을 때).
@@ -253,7 +257,8 @@ B-3의 anchor-aware initializer는 이산적 공통 오프셋에 대한 시작�
 6. 시간에 비례하는 correction도 허용하면? → scale과 correction의 유사한 시간 의존성이 복원될 수 있다. 원고는 residual이 2.4055%로 돌아온다고 보고한다.
 7. Anchor-aware initialization을 하면 projection residual도 개선되는가? → 반드시 그렇지 않다. 그것은 시작점의 공통 정수 오프셋 불변성을 위한 수정이다.
 
-**확인 범위:** 원고의 Sec. II.B, III.A–B, IV.A–B와 Table I을 확인했다. 원고의 숫자는 보고값으로 표시하며, 원본 E0 설계행렬과 release artifacts를 재실행하지 않았다. 교육용 예제는 Python으로 확인했다. 실제 VS Code 렌더링 및 Paper 1 원본 구현 대조는 미확인이다. 기존 연구 릴리스·원고는 수정하지 않았다.
+**확인 범위:** 원고의 Sec. II.B, III.A–B, IV.A–B와 Table I을 확인했다. 원고의 숫자는 보고값으로 표시하며, 원본 E0 설계행렬과 release artifacts를 재실행하지 않았다. 교육용 예제는 Python으로 확인했다. 후속 R8 소스 대조로 smooth-prefix와 design 정의를 확인했다. E0 전체 설계행렬 재구성과 benchmark 재실행은 미확인이다. 기존 연구 릴리스·원고는 수정하지 않았다.
 
 ---
 
+**실행 자료:** [단원별 계산 스크립트](code/B4_identifiability.py) · [실행 안내](code/RUN.md) · [검증 기록](code/VERIFICATION.md).

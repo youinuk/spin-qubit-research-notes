@@ -1,8 +1,12 @@
-## A-1. 연구 배경과 핵심 과학 문제
+# A-1. 연구 배경과 핵심 과학 문제
+
+**선행 지식 / Prerequisites:** 기본 2준위 양자역학 또는 A-2와 병행
+
+**핵심 결론 / Takeaway:** 세 연구가 수치 초기화·물리 모델·관측 비유일성이라는 서로 다른 문제를 다룬다는 점을 구분한다.
 
 **핵심 질문:** 세 연구 문제는 양자정보 전달의 어느 부분을 다루는가?
 
-### A-1.1. 연구의 출발점 — 왜 spin shuttling인가?
+## A-1.1. 연구의 출발점 — 왜 spin shuttling인가?
 
 반도체 spin qubit은 전자의 스핀 상태를 이용하여 양자정보를 저장한다. 많은 qubit을 집적하면 멀리 떨어진 qubit 사이의 연결이 문제가 된다. 이를 해결하는 방법 중 하나가 **electron shuttling**, 즉 양자정보를 담고 있는 전자를 물리적으로 이동시키는 것이다.
 
@@ -29,7 +33,7 @@ $$
 
 이것이 세 연구의 공통적인 물리적 배경이다.
 
-### A-1.2. 세 논문은 전체 문제의 어느 부분을 다루는가?
+## A-1.2. 세 논문은 전체 문제의 어느 부분을 다루는가?
 
 ![세 연구의 개념적 연결](figures/A1-02_research_map.svg)
 
@@ -43,7 +47,7 @@ $$
 
 세 연구가 실제로 하나의 통합 실험 또는 통합 시뮬레이션을 구성한 것은 아니다. 연구 방향의 공통성을 보여주는 교육용 구조다.
 
-### A-1.3. Paper 1 — 수치적 문제를 물리적 문제로 오인할 수 있다
+## A-1.3. Paper 1 — 수치적 문제를 물리적 문제로 오인할 수 있다
 
 **원고:** *Branch-cut-sensitive initialization in wrapped micromagnet transport-phase calibration*
 
@@ -87,7 +91,7 @@ $$
 
 *근거: `pra_r7.pdf`, 초록(p. 1), Fig. 1(p. 2), Sec. II–III(pp. 2–4), Sec. IV–V(pp. 5–10). 수식은 개념 설명용이며, 실제 코드·경로별 수치의 대조는 Part B에서 진행한다.*
 
-### A-1.4. Paper 2 — 계산이 정확해도 물리 모델이 타당한 것은 아니다
+## A-1.4. Paper 2 — 계산이 정확해도 물리 모델이 타당한 것은 아니다
 
 **원고:** *Model-form versus finite-sampling uncertainty in micromagnet-assisted spin–valley shuttling: a periodic-reference sensitivity atlas*
 
@@ -117,10 +121,10 @@ $$
 
 기존 연구의 재현성·수치 검증은 첫 번째 문제에 해당한다. 두 번째 문제까지 해결해 주지는 않는다. 기존 결과는 해당 현상론적 모델 안에서의 비교로 이해해야 한다.
 
-이후 Part C에서는 표준 복소 intervalley coupling, valley phase, 비단열 전이, spin–valley matrix element를 먼저 학습한다. 그 후 기존 모델의 한계를 리뷰어 지적과 연결하고 개선 방향을 정리한다. 기존 식을 다시 유도하여 정당화하는 것이 학습의 목적이 아니다.
+이후 Part C에서는 표준 복소 intervalley coupling, valley phase, 비단열 전이, spin–valley matrix element를 먼저 학습한다. 그 후 기존 모델의 물리적 한계와 개선 방향을 정리한다. 기존 식을 다시 유도하여 정당화하는 것이 학습의 목적이 아니다.
 
 
-### A-1.5. Paper 3 — 측정값을 알아도 물리적 상태를 유일하게 알 수 없는 경우가 있다
+## A-1.5. Paper 3 — 측정값을 알아도 물리적 상태를 유일하게 알 수 없는 경우가 있다
 
 **원고:** *Recovering valley landscapes for coherent silicon shuttling by multimodal inference*
 
@@ -168,7 +172,7 @@ Paper 3의 핵심은 단일한 복원 결과만 사용하는 대신 여러 해�
 
 *근거: `Recovering_valley_landscapes_for_coherent_silicon_shuttling_by_multimodal_inference.pdf` (2026-11-22), 초록(p. 1), Fig. 1(p. 2), Sec. II.A 및 Fig. 2(pp. 3–4), Sec. II.F–G(pp. 5–8), Sec. V(pp. 8–10). 세부 물리 및 구현은 Part D에서 설명한다.*
 
-### A-1.6. 세 연구의 공통 교훈
+## A-1.6. 세 연구의 공통 교훈
 
 | 구분 | Paper 1 | Paper 2 | Paper 3 |
 |---|---|---|---|
@@ -180,7 +184,7 @@ Paper 3의 핵심은 단일한 복원 결과만 사용하는 대신 여러 해�
 
 
 
-### A-1.7. 연습문제와 해설
+## A-1.7. 연습문제와 해설
 
 1. 전하 전달 성공과 양자정보 보존은 왜 다른가? — 스핀의 상대 위상 및 관련 자유도의 동역학을 고려해야 한다.
 2. 주기적 Ramsey 관측에서 winding ambiguity는 왜 생기는가? — 위상에 $2\pi$ 정수배를 더해도 관측 확률이 같다. 다른 경로의 예측은 달라질 수 있다.

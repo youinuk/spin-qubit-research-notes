@@ -1,10 +1,14 @@
-## B-6. 가능도, 최적화 및 실제 코드
+# B-6. 가능도, 최적화 및 실제 코드
+
+**선행 지식 / Prerequisites:** [B-2](B2_ramsey_measurement.md), [B-5](B5_beam_search.md)
+
+**핵심 결론 / Takeaway:** 초기값, 최종 count NLL, ridge 선택과 held-out 검증은 구별해야 한다.
 
 **핵심 질문:** Beam search와 선형 초기값에서 어떻게 최종 모델을 얻는가? nuisance, likelihood, ridge, optimizer, validation, refit은 각각 무슨 역할인가?
 
 **출처:** R7 원고 Sec. III.A–E 및 R8 private code snapshot. 실제 코드와 일반 최적화 이론, 실행한 교육용 예제를 구별한다. Full R8 reproduction companion의 데이터/결과는 이번에 재실행하지 않았다.
 
-### B-6.1. 한 seed의 전체 실행 과정
+## B-6.1. 한 seed의 전체 실행 과정
 
 ![E4 실행 흐름](figures/B6-01_workflow.svg)
 
@@ -12,7 +16,7 @@
 
 `run_e4_anchor_aware.py L130–212` (R8 source reference; access not assumed)의 run_seed()는 truth map으로 합성 counts를 생성하고, nuisance fit을 한 번 수행한다. Train pool과 train+validation final pool을 별도로 생성하여 historical B3D/B3T, anchor-aware B3D/B3T가 공유한다. 각 condition은 별도로 λ를 선택하고 최종 적합한다. 마지막에는 oracle truth를 사용한 test RMSE를 계산한다.
 
-### B-6.2. 실제 profile 적분과 synthetic observations
+## B-6.2. 실제 profile 적분과 synthetic observations
 
 B-1의 trapezoid는 교육용 예제였다. 실제 R8 `routes.py L40–150` (R8 source reference; access not assumed)는 CSV의 위치/주파수를 정렬하고 PchipInterpolator(x,f,extrapolate=False)를 만든다. PCHIP은 shape-preserving piecewise cubic interpolation이다. 보간 함수의 antiderivative G를 계산해 A=G(end)−G(start)를 얻는다. 범위를 벗어난 적분과 extrapolation은 금지한다. Profile phase는 transit, endpoint wait, frequency offset의 시간적 기여를 합산하고 2π×10⁻³을 곱한다. No-wait scale은 양방향 transit time / 편도 거리로 계산한다. B3의 spatial feature 자체에는 timing을 넣지 않는다.
 
@@ -45,7 +49,7 @@ Draw successes conditional on the accepted count; zero accepted shots contribute
 
 Mixed budget 131072, 23 calibration routes × 4=92 cells. 64 cells에 1425 attempted, 28 cells에 1424 attempted (131072=92×1424+64). Accepted는 난수다. Acceptance가 고정이며 p와 별개이므로 n에 조건부인 counts likelihood로 적합할 수 있다. 관측 테이블은 route_id, alpha_rad, attempted_shots, accepted_shots, success_count를 저장한다.
 
-### B-6.3. Nuisance parameters: 먼저 추정하고 고정
+## B-6.3. Nuisance parameters: 먼저 추정하고 고정
 
 | 변수 | 의미 | bounds |
 |---|---|---|
@@ -74,7 +78,7 @@ $$
 
 Nuisance freeze는 비교 조건을 통제하고 model-specific nuisance 재추정으로 성능이 바뀌는 것을 방지한다. 하지만 nuisance 불확실성은 남으며 전체 uncertainty propagation을 수행하는 것은 아니다.
 
-### B-6.4. 실제 최적화 목적함수
+## B-6.4. 실제 최적화 목적함수
 
 $$
 \boldsymbol\theta=\mathbf o+X\boldsymbol\beta,\qquad
@@ -98,7 +102,7 @@ Clip probabilities away from zero and one; compute count negative log likelihood
 
 q는 correction design F (acceptance fraction과 다른 코드 변수), s는 profile integral, row_i는 관측 행에서 route index를 찾는 배열이다. np.clip은 log(0)을 막으며 현재 readout 범위에서는 clipping이 필요하지 않다. log1p(-prob)는 log(1-p)를 안정적으로 계산한다. 반환값은 순수 NLL, ridge, 합계이다. E4의 anchor-aware objective도 동일하다.
 
-### B-6.5. Gradient와 Hessian — 일반 최적화 이론
+## B-6.5. Gradient와 Hessian — 일반 최적화 이론
 
 Gradient는 목적함수의 각 파라미터 방향 변화율이다. 1차 근사 $J(\beta+d)\approx J(\beta)+\nabla J^\top d$이므로 작은 −gradient 방향 이동은 목적함수를 감소시킨다. Hessian은 2차 편미분 행렬로 곡률과 파라미터 방향의 결합을 표현한다. Newton step은 $d=-H^{-1}g$ (양의 정부호 Hessian 등 적절한 조건에서)이며 비볼록 영역에서는 무조건 감소하지 않는다.
 
@@ -118,7 +122,7 @@ M은 scale에 0, correction에 1인 대각 mask이다. Hessian은 이 gradient�
 
 BFGS는 실제 Hessian을 매번 계산하지 않고 연속 iteration의 step s=β_new−β_old 및 gradient 차이 y=g_new−g_old로 inverse-Hessian 근사를 갱신하는 quasi-Newton method다. L-BFGS는 최근 제한된 수의 (s,y)만 저장한다. L-BFGS-B는 box bounds를 처리하는 버전이다. 단순히 gradient descent 후 clipping하는 알고리즘이라고 설명하지 않는다. 목적함수는 cosine 때문에 비볼록/다중 모드일 수 있어 국소 최적화를 사용한다. B-5의 multistart는 다른 basin을 시도하기 위한 것이다.
 
-### B-6.6. 실제 SciPy 호출 및 성공 flag
+## B-6.6. 실제 SciPy 호출 및 성공 flag
 
 `mixed_duration.py L324–358` (R8 source reference; access not assumed) 및 `anchor_aware.py L198–240` (R8 source reference; access not assumed):
 
@@ -129,7 +133,7 @@ Retain the best objective encountered, recording the candidate and convergence d
 
 실제 코드에는 jac 인수가 없으므로 SciPy가 수치 차분 gradient를 추정한다. maxiter=400은 iteration 상한(함수 평가 수 아님), ftol은 상대 목적함수 감소량 기준, gtol은 projected gradient norm 기준이다. Scale의 bounds는 0~0.05, correction은 −80~80이다. B3T는 γL만 자유이고 γS는 ratio로 decode한다. 각 pair의 penalized objective를 비교하고 가장 작은 것을 선택한다. **실제 loop는 result.success로 후보를 사전 제외하지 않고 flag/message를 기록한다.** 따라서 success flag와 최종 목적함수 선택, held-out failure는 서로 다르다. Success=True는 수치적 종료 조건 충족이지 global minimum이나 예측 정확성 보장이 아니다.
 
-### B-6.7. 실행 예제: 시작점과 국소 해
+## B-6.7. 실행 예제: 시작점과 국소 해
 
 가상 두 경로 A=[1,1.7], θ=βA, truth β=0.8, accepted 1000 per cell, 실제 readout a,b를 사용한다. β는 무차원 교육용 변수이며 원본 scale bounds와 다르다. Counts는 기대값 반올림([[498,270,274,501],[420,228,352,543]])이며 실제 난수 benchmark가 아니다. Correction/ridge는 생략한다.
 
@@ -170,7 +174,7 @@ for start in [0.3, 4., 7., 10.]:
 
 모두 종료 조건을 만족했지만 최종 값과 NLL이 다르다. 12는 bounds의 끝점이다. 가장 낮은 NLL이 네 실행 중 가장 좋은 해라는 의미이며 전역 최적해를 증명하는 것은 아니다. 이 예제는 E4의 실제 seed 재현이 아니다.
 
-### B-6.8. Ridge regularization과 validation
+## B-6.8. Ridge regularization과 validation
 
 Ridge는 correction coefficients의 큰 값을 억제한다. λ가 작으면 유연한 보정, 크면 강한 축소를 유도한다. 예시 단일 보정의 $J(c)=(c-3)^2+\lambda c^2$는 $\hat c=3/(1+\lambda)$이다. 실제 wrapped 목적함수는 비볼록이므로 λ에 따른 해의 변화가 이처럼 단조롭다고 보장하지 않는다. Scale은 penalize하지 않는다. Ridge는 연속적 weak identifiability에서 특정 해를 선호하게 할 수 있으나 물리적 식별 가능성을 복원하지 않는다. Correction이 실제 물리적 오차를 나타낼 경우 강한 penalty가 bias를 만들 수도 있다.
 
@@ -190,11 +194,11 @@ Ridge는 correction coefficients의 큰 값을 억제한다. λ가 작으면 유
 
 Limited3의 한 arm/initializer당 optimizer 호출은 최대 6×3+3=21회(모든 세 pair가 존재할 때), full은 최대 7×1600=11200회라는 느슨한 상한이다(실제 train pool이 더 작을 수 있음). Nuisance fit 5 starts는 별도다. E4의 네 조건은 최대 84회 model fits + 공유 nuisance 5회. Iteration 및 함수평가 수와 구별한다.
 
-### B-6.9. 왜 B3를 사용했는가? B3/B4/B3D/B3T의 역할
+## B-6.9. 왜 B3를 사용했는가? B3/B4/B3D/B3T의 역할
 
 B2는 profile shape가 없는 flexible correction baseline; B3는 profile shape가 예측에 기여할 수 있는지 시험하되 absolute scale을 추정; B4는 명목 timing으로 scale을 고정한다. 정적 truth가 같은 profile/timing을 사용하므로 B4는 구성상 올바르다. B3의 weak identifiability는 자유 scale의 위험을 보여주는 진단 대상이지 B3가 항상 최선이라는 주장이 아니다. B3D/B3T는 동일 mixed observations에서 독립 scale과 timing-linked scale의 차이를 비교한다. Timing ratio만 고정하면 하나의 scale 자유도가 남는다. E4는 동일한 model/pool/likelihood에서 initializer만 바꿔 numerical effect를 분리한다. B-7에서 실제 결과와 한계를 정리한다.
 
-### B-6.10. 개념 질문과 해설
+## B-6.10. 개념 질문과 해설
 
 **Q. What is the objective function in the calibration code?**
 
@@ -216,7 +220,7 @@ B2는 profile shape가 없는 flexible correction baseline; B3는 profile shape�
 
 > B3 is a diagnostic comparison that introduces the released profile shape while allowing the scale to be estimated. It helps separate the effect of using profile information from fixing the timing scale. Its weak identifiability is itself an important limitation that I studied, not a reason to claim B3 is always preferable.
 
-### B-6.11. 복습 문제와 해설
+## B-6.11. 복습 문제와 해설
 
 1. Nuisance anchor와 initializer anchor 차이? → 전자는 공통 nuisance 추정용 전용 경로, 후자는 family 내 차분 기준.
 2. Beam score, linear LS, NLL, validation score가 같은가? → 아니다. 각각 후보 생성, 시작점 계산, 최종 파라미터 fitting, hyperparameter 선택이다.
@@ -233,3 +237,5 @@ B2는 profile shape가 없는 flexible correction baseline; B3는 profile shape�
 
 
 **소스 공개 범위:** 연구 구현을 설명하는 직접 코드 발췌는 교육용 의사코드로 바꾸었다. 원본 코드의 재배포를 전제로 하지 않는다. 독립 실행 예제와 연구 보고값의 검증 수준은 기존 구분을 유지한다.
+
+**실행 자료:** [단원별 계산 스크립트](code/B6_likelihood_optimization.py) · [실행 안내](code/RUN.md) · [검증 기록](code/VERIFICATION.md).

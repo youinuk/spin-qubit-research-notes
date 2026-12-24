@@ -1,12 +1,16 @@
-## B-3. 위상 감김과 정수 모호성 (phase wrapping, integer ambiguity)
+# B-3. 위상 감김과 정수 모호성 (phase wrapping, integer ambiguity)
+
+**선행 지식 / Prerequisites:** [B-2](B2_ramsey_measurement.md)
+
+**핵심 결론 / Takeaway:** 대표 위상과 정수 lift의 모호성은 단일 관측을 보존하지만 새 경로 예측을 바꿀 수 있다.
 
 **핵심 질문:** 동일한 Ramsey 관측을 만드는 위상 후보가 왜 새 경로 예측을 다르게 할 수 있는가? 작은 잡음이 절단선에서 어떻게 초기화 결함을 유발하는가?
 
-**근거:** \`pra_r7.pdf\` Fig. 1(b) (p. 2), Sec. II.B, III.C–E, IV.D–G (pp. 3–7), V. 아래 수학적 예제는 교육용이며 실제 연구의 후보 생성이나 수치 결과를 재현하지 않는다.
+**근거:** `pra_r7.pdf` Fig. 1(b) (p. 2), Sec. II.B, III.C–E, IV.D–G (pp. 3–7), V. 아래 수학적 예제는 교육용이며 실제 연구의 후보 생성이나 수치 결과를 재현하지 않는다.
 
-### B-3.1. Unwrapped phase와 wrapped phase
+## B-3.1. Unwrapped phase와 wrapped phase
 
-고정축 근사에서 전체 누적 위상은 $\theta=2\pi\int_0^T f_L(x(t))\,dt$이다. 그러나 Ramsey 관측 $p(\theta,\alpha)=a+b\cos(\theta-\alpha)$는 모든 정수 $k$에 대해 $p(\theta+2\pi k,\alpha)=p(\theta,\alpha)$를 만족한다.
+고정축 근사에서 전체 누적 위상은 $\theta=2\pi\int_0^T f_L(x(t))\,dt$이다. 그러나 B-2 교육용 분석 위상 규약에서 Ramsey 관측 $p(\theta,\alpha)=a+b\cos(\theta-\alpha)$는 모든 정수 $k$에 대해 $p(\theta+2\pi k,\alpha)=p(\theta,\alpha)$를 만족한다.
 
 대표 구간을 $[-\pi,\pi)$로 정하면
 
@@ -22,7 +26,7 @@ $k$는 선택한 대표 구간에 따른 정수 라벨이다. 완료한 물리�
 
 *그림 B3-1. 전체 위상은 연속적이지만 대표값은 $\pm\pi$ 절단선에서 점프한다.*
 
-### B-3.2. Branch cut과 circular error
+## B-3.2. Branch cut과 circular error
 
 $\theta_1=\pi-0.01$, $\theta_2=\pi+0.01$이라면 대표값은 $\phi_1=\pi-0.01$, $\phi_2=-\pi+0.01$이다. 물리적 위상 변화는 0.02 rad이지만 대표값의 단순 차이는 $-2\pi+0.02\simeq-6.2632$ rad이다.
 
@@ -46,7 +50,7 @@ $$
 
 Paper 1은 네 개의 held-out long routes에서 oracle truth를 사용해 circular RMSE를 계산한다. Catastrophic failure는 RMSE가 0.3 rad를 **초과**한 경우이다(Sec. III.A, Fig. 1). 이 값은 연구의 평가 임계값이지 보편적인 장치 실패 기준이 아니다. 실제 실험에서는 oracle truth를 직접 알 수 없으므로 별도의 평가 관측과 불확실성 처리가 필요하다.
 
-### B-3.3. 왜 전체 위상의 정수 모호성이 예측 문제인가?
+## B-3.3. 왜 전체 위상의 정수 모호성이 예측 문제인가?
 
 특정 경로의 최종 단일 큐비트 상태만 보면 $\theta$와 $\theta+2\pi k$는 동일하다. $R_z(\theta+2\pi k)=(-1)^kR_z(\theta)$이므로 단독 게이트로서는 전역 위상만 차이 난다. 이미 측정한 경로의 virtual Z 보정에도 동일한 회전각의 정수배 차이는 문제되지 않는다. 그러나 새 경로에서 예측 위상 차이가 정수배가 아닐 수 있다.
 
@@ -64,7 +68,7 @@ Paper 1은 네 개의 held-out long routes에서 oracle truth를 사용해 circu
 
 따라서 학습 관측을 설명하는 것과 새로운 경로의 위상을 정확히 예측하는 것은 별개다. 여러 경로의 물리적 관계를 이용하면 가능한 정수 후보가 제한되지만, 유일한 파라미터 식별이 보장되지는 않는다. 반대로 서로 다른 파라미터가 모든 관심 경로에서 같은 관측을 예측하면 예측 목적상 절대 파라미터를 알아낼 필요가 없을 수도 있다. 연속적 식별 가능성은 B-4에서 살펴본다.
 
-### B-3.4. 실제 Paper 1: 첫 long route r01의 절단선 근접성
+## B-3.4. 실제 Paper 1: 첫 long route r01의 절단선 근접성
 
 원고 Sec. IV의 실제 명목 위상은
 
@@ -83,7 +87,7 @@ $$
 
 이때 실제 명목 위상과 관측에 대응하는 연속 표현을 구별한다. 명목 정답은 그대로이며 추정값의 대표 표현이 절단선을 넘었다. 이 예시의 +0.04 rad는 논문에서 보고한 실제 특정 seed의 잡음이 아니다.
 
-### B-3.5. 절대 winding과 상대 winding class
+## B-3.5. 절대 winding과 상대 winding class
 
 Paper 1의 historical initializer는 duration family $f$와 경로 $r$마다 관측 대표 위상 $\widehat\phi_{fr}$ 및 후보 정수 $k_{fr}$를 사용해 선형 초기화 target을 구성한다.
 
@@ -111,7 +115,7 @@ $$
 
 *그림 B3-4. 예시 target에 family-wide 공통 $2\pi$ 이동이 생긴 경우. 실제 원고의 경로별 측정값은 아니다.*
 
-### B-3.6. Anchor-aware initializer의 핵심 아이디어
+## B-3.6. Anchor-aware initializer의 핵심 아이디어
 
 관측 대표 위상으로부터 절단선까지의 거리는
 
@@ -137,7 +141,7 @@ $$
 
 원고 Sec. III.E의 prospective E4는 후보 풀, 탐색 예산, likelihood, bounds, ridge grid, validation rule, 최종 L-BFGS-B를 유지하고 시작점만 변경했다. Sec. IV.E–G에 따르면 B3D failure는 E4 명목 조건 22/48 → 0/48, E5 frozen mismatch 18/48 → 2/48이었다(원고 보고값; 원본 기록 재실행 아님). E2의 사전 등록 exact-winding coverage gate는 실패했으며, 이후 상대 class 기준이 그 실패를 소급해서 없애는 것은 아니다. B-5에서 beam search와 시작점 구성, B-7에서 통계와 결과를 자세히 다룬다.
 
-### B-3.7. 코드로 이해하는 정수 오프셋
+## B-3.7. 코드로 이해하는 정수 오프셋
 
 교육용으로 $z=[\pi-0.0264+0.04,7,11]$ rad를 사용한다. 첫 경로의 명목값만 원고에서 가져온 근사값이며 나머지 경로와 잡음은 가상이다.
 
@@ -179,7 +183,7 @@ assert np.isclose(abs(wrap(2*np.pi*1.5)), np.pi)
 
 **검증 범위:** 위 수치와 공통 이동의 상쇄, 새 경로의 원형 오차를 JavaScript 산술로 확인했다. NumPy 예제는 동일한 수학을 구현했지만 Python 실행 성공은 확인하지 않았다. Paper 1 원본 소스를 발췌한 코드가 아니며 실제 beam search를 구현하지 않는다.
 
-### B-3.8. 개념 질문과 해설
+## B-3.8. 개념 질문과 해설
 
 **Q. What is phase wrapping, and why can a small perturbation cause a large numerical jump?**
 
@@ -197,7 +201,7 @@ assert np.isclose(abs(wrap(2*np.pi*1.5)), np.pi)
 
 > The initializer chooses a cut-distant anchor from observed phases in each duration family and forms within-family phase differences. This cancels a common integer offset in the linear starting system. The candidate pool and final optimizer are kept unchanged. It doesn't remove every source of ambiguity.
 
-### B-3.9. 복습 문제와 해설
+## B-3.9. 복습 문제와 해설
 
 1. $\theta=\pi+0.01$의 대표 위상과 정수 k는? → $-\pi+0.01,\ k=1$. 실제 상태는 연속적이다.
 2. $\phi_1=\pi-0.01,\phi_2=-\pi+0.01$의 단순 차이와 circular error는? → $-2\pi+0.02$와 $+0.02$ rad. 단순 차이는 절단선의 좌표 효과를 포함한다.
@@ -208,3 +212,4 @@ assert np.isclose(abs(wrap(2*np.pi*1.5)), np.pi)
 
 ---
 
+**실행 자료:** [단원별 계산 스크립트](code/B3_phase_wrapping.py) · [실행 안내](code/RUN.md) · [검증 기록](code/VERIFICATION.md).

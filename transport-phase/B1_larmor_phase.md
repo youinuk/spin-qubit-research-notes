@@ -1,10 +1,14 @@
-## B-1. Larmor 세차운동과 이동 위상
+# B-1. Larmor 세차운동과 이동 위상
+
+**선행 지식 / Prerequisites:** [A-1](../background/A1_research_overview.md), [이동 위상 요약](review/01_spin_phase.md)
+
+**핵심 결론 / Takeaway:** 고정축 모델에서 이동 위상은 각주파수의 시간 적분이며 왕복에서 상쇄되지 않는다.
 
 **핵심 질문:** 이동하는 전자의 스핀에 왜 상대 위상이 누적되는가? Paper 1의 공간 적분과 물리적 스케일 $\gamma$는 어디서 나오는가?
 
-**원고 근거:** \`pra_r7.pdf\`, Sec. II.A–B (pp. 2–3), Eqs. (1)–(3), Fig. 1(a) (p. 2), Appendix A. 아래 Zeeman 시간 진화의 유도는 해당 모델을 이해하기 위한 일반 양자역학 보충이다. 논문의 실제 경로별 위상이나 원본 소스 실행 결과와 교육용 예제는 구분한다.
+**원고 근거:** `pra_r7.pdf`, Sec. II.A–B (pp. 2–3), Eqs. (1)–(3), Fig. 1(a) (p. 2), Appendix A. 아래 Zeeman 시간 진화의 유도는 해당 모델을 이해하기 위한 일반 양자역학 보충이다. 논문의 실제 경로별 위상이나 원본 소스 실행 결과와 교육용 예제는 구분한다.
 
-### B-1.1. Zeeman Hamiltonian과 Larmor 주파수
+## B-1.1. Zeeman Hamiltonian과 Larmor 주파수
 
 전자 스핀의 각운동량과 자기 모멘트는
 
@@ -41,7 +45,7 @@ $$
 
 일반적으로 에너지 간격과 주파수의 크기는 $|g\mu_B B|$로 정의한다. 주파수는 Hz, 각주파수는 rad/s, 위상은 rad이다. Hz와 rad/s를 혼동하면 $2\pi$ 오차가 생긴다.
 
-### B-1.2. 양자 상태의 상대 위상과 Larmor 세차운동
+## B-1.2. 양자 상태의 상대 위상과 Larmor 세차운동
 
 초기 상태를 $|+x\rangle=(|\uparrow\rangle+|\downarrow\rangle)/\sqrt{2}$로 놓는다. 슈뢰딩거 방정식에 따라
 
@@ -75,7 +79,7 @@ $$
 
 두 기저 상태의 점유 확률은 각각 $1/2$로 변하지 않지만 상대 위상은 계속 변한다. 그러므로 대각 Hamiltonian에서도 중첩 상태의 시간 진화가 일어난다. Ramsey 간섭이 이 위상 변화에 민감한 이유를 B-2에서 다룬다.
 
-### B-1.3. 위치 의존 자기장과 이동 위상
+## B-1.3. 위치 의존 자기장과 이동 위상
 
 $$
 \mathbf B(x)=\mathbf B_{\rm ext}+\mathbf B_{\rm MM}(x).
@@ -104,7 +108,7 @@ $$
 
 주의: Paper 1의 $f_L(x)$는 공개된 처리 주파수 프로파일이다. 원고의 기준 프레임·주파수 정의를 넘어서 이를 전체 실험실 Zeeman 주파수나 절대 자기장으로 직접 환산하지 않는다. 측정 구동 기준의 회전 프레임에서는 detuning 주파수가 위상 적분에 들어갈 수 있으며, 이 경우 기준 위상의 정의가 중요하다. 또한 자기장 방향이 변하는 일반적인 경우 $[H(t_1),H(t_2)]\ne0$일 수 있어 스칼라 적분만으로 전체 스핀 진화를 계산할 수 없다.
 
-### B-1.4. 시간 적분에서 공간 적분으로: 왕복 경로
+## B-1.4. 시간 적분에서 공간 적분으로: 왕복 경로
 
 편도 거리 $L=x_b-x_a>0$, 속력 $v>0$, 정지 시간 없이 같은 속력으로 왕복한다고 하자. 편도에서 $dt=dx/v$이므로
 
@@ -137,7 +141,7 @@ $$
 
 위 식은 SI 단위 또는 서로 일치하는 시간·주파수 단위를 전제로 한다. 복귀 중 spin-echo 등의 펄스로 위상 진화를 반전시키면 다른 결과를 얻을 수 있다. 정지 시간이 있는 경로에는 그 시간 동안의 위상도 추가해야 한다.
 
-### B-1.5. 실제 Paper 1의 Eq. (1)–(3)
+## B-1.5. 실제 Paper 1의 Eq. (1)–(3)
 
 원고는 $\theta_{\rm prof}=\gamma\int f_L(x)\,dx$를 사용한다. $f_L$을 MHz, 위치를 nm, 시간을 ns로 나타내므로
 
@@ -159,7 +163,7 @@ $$
 \simeq0.0155140\,\mathrm{rad/(MHz\,nm)}.
 $$
 
-여기서 77.76 nm는 속력을 정의하는 기준 변위이고 모든 경로가 동일한 96 ns를 갖는다는 뜻은 아니다. 동일 속력 가족 안에서 각 경로 시간은 거리와 비례한다. \`pra_r7.pdf\` Sec. II.B의 Eq. (1)–(2)와 일치한다.
+여기서 77.76 nm는 속력을 정의하는 기준 변위이고 모든 경로가 동일한 96 ns를 갖는다는 뜻은 아니다. 동일 속력 가족 안에서 각 경로 시간은 거리와 비례한다. `pra_r7.pdf` Sec. II.B의 Eq. (1)–(2)와 일치한다.
 
 | 모형 | 주파수 프로파일의 사용 | $\gamma$ |
 |---|---|---|
@@ -173,7 +177,7 @@ B4는 정적 합성 데이터 생성에 동일한 프로파일과 명목 타이�
 
 **중요한 자료 구분:** 원고의 65점 주파수 프로파일은 공개된 실험 처리 자료이며, 위치 간격은 비균일하다. 독립 원시 측정 65개나 각 점의 오차막대를 제공하는 자료로 해석하지 않는다. 경로별 Ramsey 관측은 합성이다. 원고 Fig. 1(a)는 운용 구간 32.4–106.1 nm와 이 프로파일을 표시한다.
 
-### B-1.6. 코드 연결: 수치 적분의 최소 예제
+## B-1.6. 코드 연결: 수치 적분의 최소 예제
 
 예를 들어 0, 15, 30 nm의 위치에서 각각 40, 60, 80 MHz인 **가상의 선형 프로파일**을 생각한다. 적분 면적은 1800 MHz·nm, 왕복 위상은 약 27.9253 rad이다. 이는 위에 유도한 $\gamma$를 적용한 교육용 수치이며 원고의 경로별 결과가 아니다.
 
@@ -208,7 +212,7 @@ print(gamma_phys, phase_rad, roundtrip_ns)
 
 **R8 소스 확인 보완 (2026-12-09):** 위 trapezoid는 교육용 예제이다. 실제 `routes.py L40–150` (R8 source reference; access not assumed)는 PchipInterpolator를 사용하고 그 antiderivative의 양 끝점 차이로 공간 적분을 계산한다. Profile 범위 밖 extrapolation은 허용하지 않는다. B-6.2 참조.
 
-### B-1.7. 개념 질문과 해설
+## B-1.7. 개념 질문과 해설
 
 **Q. Why does a moving electron accumulate a spin phase in a micromagnet device?**
 
@@ -220,13 +224,13 @@ print(gamma_phys, phase_rad, roundtrip_ns)
 
 **Q. What does the scale parameter gamma represent in the calibration model?**
 
-> It converts the spatial integral of the Larmor-frequency profile into a transport phase. For a constant-speed round trip, it is determined by the travel time per unit distance, with the appropriate unit conversion. My free-scale model estimates it, while the fixed-scale model uses the nominal physical timing.
+> It converts the spatial integral of the Larmor-frequency profile into a transport phase. For a constant-speed round trip, it is determined by the travel time per unit distance, with the appropriate unit conversion. The free-scale model estimates it, while the fixed-scale model uses the nominal physical timing.
 
 **Q. When does the scalar phase model break down?**
 
 > If the magnetic-field direction changes appreciably, the spin Hamiltonians at different times may not commute. Then a scalar phase integral is not sufficient to describe the full spin dynamics. Additional effects such as spin–valley mixing also require a more complete model.
 
-### B-1.8. 연습문제와 학습 목표
+## B-1.8. 연습문제와 학습 목표
 
 - $H_Z$에서 $E_Z$, $\omega_L$, $f_L$을 직접 유도한다.
 - 점유 확률이 일정해도 상대 위상이 바뀔 수 있음을 설명한다.
@@ -237,3 +241,4 @@ print(gamma_phys, phase_rad, roundtrip_ns)
 
 ---
 
+**실행 자료:** [단원별 계산 스크립트](code/B1_larmor_phase.py) · [실행 안내](code/RUN.md) · [검증 기록](code/VERIFICATION.md).
