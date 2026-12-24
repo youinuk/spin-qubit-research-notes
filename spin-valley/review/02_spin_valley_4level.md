@@ -1,5 +1,9 @@
 # Spin–valley 4준위 시스템 — 연구 요약
 
+**선행 지식 / Prerequisites:** [실리콘 valley](01_silicon_valley.md)
+
+**핵심 결론 / Takeaway:** 4준위 텐서곱과 실제 모델의 diabatic basis 및 미시적 한계를 구별한다.
+
 개념과 계산을 복습하기 위한 요약 노트. 그림 및 수치는 교육용 예제와 연구 보고값을 구별한다.
 
 ## 1. 왜 4준위이며, 어디서 "Hot Spot"이 생기는가?
@@ -10,7 +14,7 @@ $$
 |\downarrow, v_-\rangle, \qquad |\uparrow, v_-\rangle, \qquad |\downarrow, v_+\rangle, \qquad |\uparrow, v_+\rangle
 $$
 
-스핀–밸리 결합을 켜기 전($\lambda_{sv} = 0$), 각 상태의 에너지는 단순히 스핀 Zeeman 에너지($\pm E_Z/2$)와 밸리 에너지($\pm E_{\mathrm{VS}}/2$)의 합입니다(아래 표는 이해를 위해 에너지가 높은 순서대로 나열함).
+스핀–밸리 결합을 끄고 스핀 및 밸리 각각의 순간 고유기저를 사용하는 분리 가능한 근사에서, 각 상태의 에너지는 단순히 스핀 Zeeman 에너지($\pm E_Z/2$)와 밸리 에너지($\pm E_{\mathrm{VS}}/2$)의 합입니다(아래 표에서 최고·최저는 고정되지만 중간 두 준위의 순서는 $E_Z$와 $E_{\mathrm{VS}}$의 상대 크기에 따라 바뀜).
 
 | 상태 | 스핀 에너지 | 밸리 에너지 | 총 에너지 (결합 전) |
 | :--- | :---: | :---: | :---: |

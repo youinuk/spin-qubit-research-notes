@@ -1,8 +1,12 @@
 # 현상론적 모델의 결과와 한계 — 연구 요약
 
+**선행 지식 / Prerequisites:** [4준위 시스템](02_spin_valley_4level.md)
+
+**핵심 결론 / Takeaway:** model-form disagreement와 finite-sampling disagreement를 분리하고 비교 분모를 확인한다.
+
 개념과 계산을 복습하기 위한 요약 노트. 그림 및 수치는 교육용 예제와 연구 보고값을 구별한다.
 
-## 1. 실험 설계: M1 / M1V / M2의 실제 구현과 CRN 통제 비교
+## 1. 수치 실험 설계: M1 / M1V / M2의 실제 구현과 CRN 통제 비교
 
 ### 1.1 M1은 2준위인가 4준위인가? (실제 코드 `phase4p6_crossterm.py` 확인)
 
@@ -25,7 +29,7 @@
 연구 해석에서 반드시 구분해야 하는 서로 다른 물리 항입니다.
 
 * **Intervalley coupling ($\Delta(x) = |\Delta(x)|e^{i\phi_v(x)}$):** **스핀을 건드리지 않고** 두 밸리 $|+z\rangle$와 $|-z\rangle$만 섞는 순수 전하/계면 퍼텐셜 항($I_s \otimes H_v$)입니다. 이것만으로는 스핀이 뒤집히지 않으며, 두 밸리 고유상태 사이의 에너지 간격 $E_{\mathrm{VS}} = 2|\Delta|$을 결정합니다.
-* **Spin–valley coupling ($H_{sv}$, 예: $\lambda_{sv}\,\sigma_x\otimes\tau_x$):** **스핀과 밸리를 동시에 연결**하는 항입니다. 밸리 간 결합 $\Delta$ 혼자서는 스핀–밸리 결합을 만들 수 없고, 여기에 반드시 **고유 스핀–궤도 결합(intrinsic SOC)** 또는 **미세 자석 자기장 기울기에 의한 합성 스핀–궤도 결합(synthetic SOC, $\partial_x B$)** 이 밸리 의존 궤도 상태(valley–orbit coupling)와 결합해야 비로소 스핀–밸리 행렬 요소가 생깁니다 [Hosseinkhani & Burkard, *Phys. Rev. B* **106**, 075415 (2022)].
+* **Spin–valley coupling ($H_{sv}$, 예: $\lambda_{sv}\,\sigma_x\otimes\tau_x$):** **스핀과 밸리를 동시에 연결**하는 항입니다. 밸리 간 결합 $\Delta$ 혼자서는 스핀–밸리 결합을 만들 수 없고, 여기에 예를 들어 **고유 스핀–궤도 결합(intrinsic SOC)** 또는 **미세 자석 자기장 기울기에 의한 합성 스핀–궤도 결합(synthetic SOC, $\partial_x B$)** 이 밸리 의존 궤도 상태(valley–orbit coupling)와 결합해야 비로소 스핀–밸리 행렬 요소가 생깁니다 [Hosseinkhani & Burkard, *Phys. Rev. B* **106**, 075415 (2022)].
 * 따라서 둘은 **같은 것이 아니며**, M1에서는 밸리 섹터 자체($\epsilon_v, \Delta_v, \lambda_{sv}$)를 모두 꺼 둔 상태입니다.
 
 ### 1.3 교차 응답, 9-category 분류 및 CRN 통제

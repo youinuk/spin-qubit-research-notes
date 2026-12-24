@@ -1,10 +1,12 @@
-## D-1. 복소 intervalley coupling의 실험적 측정
+# D-1. 복소 intervalley coupling의 실험적 측정
 
-**학습 순서 변경:** 사용자 요청에 따라 Part C를 보류하고 D-1부터 진행한다. Part C의 목차와 미작성 상태는 유지한다. D-1에서 필요한 최소 valley 물리를 먼저 설명하며, 자세한 spin–valley Hamiltonian은 Part C에서 다룬다.
+**선행 지식 / Prerequisites:** [실리콘 valley](../spin-valley/review/01_silicon_valley.md)
+
+**핵심 결론 / Takeaway:** 크기와 cosine은 복소 coupling의 허수부 부호를 일반적으로 정하지 못한다.
 
 **근거:** Paper 3, *Recovering valley landscapes for coherent silicon shuttling by multimodal inference* (2026-11-22), Fig. 1, Sec. I, II.A–B, V.A–C, Data Availability. 실험 원전은 [Volmer et al., arXiv:2603.01844v3](https://arxiv.org/html/2603.01844v3), Sec. II–III, Appendix D–F 및 valley-splitting 측정 원리 [Volmer et al., npj Quantum Information 10, 61 (2024)](https://www.nature.com/articles/s41534-024-00852-7)이다. 2024년 논문은 측정 기법의 설명에 사용하며 Paper 3의 canonical dataset과 동일하다고 주장하지 않는다. 아래 기본 2준위 유도와 숫자 예제는 학습용이다.
 
-### D-1.1. Valley와 spin의 구별
+## D-1.1. Valley와 spin의 구별
 
 Bulk Si의 conduction band에는 여섯 valley가 있다. 일반적인 (001) strained Si/SiGe quantum well에서는 성장 방향의 ±z valley가 낮은 에너지에 위치하여 두 valley 모델을 구성할 수 있다. Valley는 결정 운동량의 에너지 최소점에 대응하며 스핀 up/down과 다른 자유도다.
 
@@ -14,7 +16,7 @@ Bulk Si의 conduction band에는 여섯 valley가 있다. 일반적인 (001) str
 
 계면의 원자 수준 변화와 alloy disorder는 서로 다른 valley의 Bloch 상태 사이 결합을 일으킬 수 있다. 고정된 valley basis에서 intervalley matrix element를 $\Delta=\langle+z|V|-z\rangle=re^{i\phi}$로 정의한다. r은 에너지 단위의 크기, φ는 결합의 상대 복소 위상이다. Paper 1의 누적 spin phase와 다르다.
 
-### D-1.2. Valley splitting의 유도
+## D-1.2. Valley splitting의 유도
 
 공통 diagonal energy를 제거하고 두 z-valley의 diagonal energy가 같다는 effective model을 쓰면
 
@@ -35,7 +37,7 @@ $$
 
 예시 r=30 μeV이면 splitting은 60 μeV. 이는 Paper 3의 leading valley-only model에 필요한 기본 물리이며 Paper 2의 phenomenological 4-level ansatz를 미시적으로 정당화한 것이 아니다.
 
-### D-1.3. Valley phase는 고유상태를 결정한다
+## D-1.3. Valley phase는 고유상태를 결정한다
 
 $r>0$일 때 다음 고유상태를 선택할 수 있다.
 
@@ -46,7 +48,7 @@ $$
 
 φ=0, π/2, π의 ground states는 각각 $(|+z\rangle-|-z\rangle)/\sqrt2$, $(|+z\rangle+i|-z\rangle)/\sqrt2$, $(|+z\rangle+|-z\rangle)/\sqrt2$. 동일한 r이어도 고정 기저에서 상태 구성이 달라진다. 절대 phase는 기저 규약에 의존할 수 있으며 global symmetry는 D-3에서 다룬다. r=0이면 phase와 instantaneous eigenbasis가 유일하게 정해지지 않는다.
 
-### D-1.4. Valley landscape와 이동 중 동역학
+## D-1.4. Valley landscape와 이동 중 동역학
 
 $$
 \Delta(x)=r(x)e^{i\phi(x)}=\mathrm{Re}\,\Delta(x)+i\,\mathrm{Im}\,\Delta(x).
@@ -60,7 +62,7 @@ $$
 
 Paper 3의 $Q_v$는 초기 lower valley state에서 시작한 valley-only coherent evolution의 최종 upper-valley occupation이다. 전체 spin fidelity나 실측 spin decoherence와 같지 않다.
 
-### D-1.5. 실험에서 무엇을 측정하는가?
+## D-1.5. 실험에서 무엇을 측정하는가?
 
 Paper 3는 Volmer 등의 동일 소자 재구성 자료를 재분석하며 직접 새 실험을 수행하지 않았다. 원전 arXiv:2603.01844v3의 핵심 기법은 spin-entangled pair의 한 전자를 conveyor 방식으로 이동시키고, 정지한 기준 전자와 비교하는 것이다.
 
@@ -85,7 +87,7 @@ $$
 
 여기서 이상적 $P_S$는 pure singlet initialization, negligible exchange, fixed gradient의 단순 예제이며 실제 측정은 contrast, phase offset, dephasing, shuttle phases 등을 포함한다. Wait time τ_W를 sweep하여 frequency를 추출하면 정지 위치에서의 두 전자 g-factor 차이의 절댓값을 얻는다. Paper 1의 단일 spin Ramsey와 달리 두 spin의 상대 Zeeman precession을 probe로 활용한다. 원전은 FFT peak와 valley component selection을 사용한다. 진동 주파수가 주는 정보는 g의 절대값이 아니라 차이의 크기이며, 이를 곧바로 raw valley phase라고 할 수 없다.
 
-### D-1.6. 두 채널을 결합하면 무엇을 알 수 있는가?
+## D-1.6. 두 채널을 결합하면 무엇을 알 수 있는가?
 
 Paper 3 Fig. 1의 leading effective observable은
 
@@ -109,11 +111,11 @@ E_VS=60 μeV 및 cosφ=0.6이면 Re Δ=18 μeV, Im Δ=±24 μeV. $\phi=\pm\arcco
 
 **D-2 원전 확인 보완:** Woods의 일반 leading expression은 $\cos(\phi_v-\arg g_\tau)$를 사용하며 normal-valley-splitting 및 small-field 근사이다. D-1의 단순 cosine은 기준 위상을 고정한 folded channel이다. Paper 3 Introduction의 synthetic-SOC 기원 설명과 원전의 intrinsic Dresselhaus/orbital coupling 유도 사이의 차이는 D-2.2에 기록했다.
 
-### D-1.7. Paper 1과 Paper 3의 모호성 차이
+## D-1.7. Paper 1과 Paper 3의 모호성 차이
 
 Paper 1은 전체 spin phase의 2π periodic equivalence $\theta=\hat\theta+2\pi k$를 다뤘다. Paper 3는 magnitude와 even-in-phase channel에서 $\phi$와 $-\phi$를 구별하지 못한다. Folded phase $\vartheta=\arccos c\in[0,\pi]$라 두면 $\mathrm{Im}\,\Delta=s r\sin\vartheta,\ s=\pm1$이다. 한 위치에서 두 해가 생기며 여러 위치에서 조합적 sign path ambiguity가 된다. D-3에서 global quotient와 local reflection을 구별한다.
 
-### D-1.8. 실제 실험 데이터와 재구성 데이터의 차이
+## D-1.8. 실제 실험 데이터와 재구성 데이터의 차이
 
 ![Measurement provenance](figures/D1-06_data_provenance.svg)
 
@@ -129,7 +131,7 @@ Paper 3의 실험 재분석은 deterministic reconstruction의 search-budget sen
 
 원본 source archive: [Zenodo 18792772](https://doi.org/10.5281/zenodo.18792772). Paper 3 원고가 명시한 reproduction archive: [Zenodo 23125285](https://doi.org/10.5281/zenodo.23125285). 원고는 upstream canonical HDF5를 재배포하지 않는다고 명시한다. 이번에 원전 arXiv HTML 및 원고를 읽었으나 두 archive의 file/manifest를 다운로드하거나 검증하지 않았다.
 
-### D-1.9. Python으로 이해하는 복소수 후보 (교육용)
+## D-1.9. Python으로 이해하는 복소수 후보 (교육용)
 
 ```python
 import numpy as np
@@ -149,7 +151,7 @@ for sign in [1, -1]:
 
 예상 출력(반올림): (18+24j) [-30,30] 60 및 (18−24j) [-30,30] 60. 계산을 수식으로 확인했다. 원본 Paper 3의 코드 발췌가 아니며 NumPy 실행은 이번에 확인하지 않았다.
 
-### D-1.10. 개념 질문과 해설
+## D-1.10. 개념 질문과 해설
 
 **Q. What is complex intervalley coupling?**
 
@@ -167,7 +169,7 @@ for sign in [1, -1]:
 
 > No. The study reanalyzes an archived reconstruction and examines its ambiguity and search sensitivity. A matched known-truth simulator is used to test multimodal inference. The experimental noise covariance is still needed for a calibrated experimental posterior.
 
-### D-1.11. 복습 문제
+## D-1.11. 복습 문제
 
 1. Valley와 spin의 차이? → 결정 운동량 valley와 spin projection은 별개 자유도.
 2. E_VS=60 μeV이면 r? → 30 μeV.

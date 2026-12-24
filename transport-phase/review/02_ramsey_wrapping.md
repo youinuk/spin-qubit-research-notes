@@ -1,5 +1,9 @@
 # Ramsey 측정과 위상 감김 — 연구 요약
 
+**선행 지식 / Prerequisites:** [이동 위상](01_spin_phase.md)
+
+**핵심 결론 / Takeaway:** Ramsey 분석 방향과 winding ambiguity를 구별한다.
+
 개념과 계산을 복습하기 위한 요약 노트. 그림 및 수치는 교육용 예제와 연구 보고값을 구별한다.
 
 ## 1. 왜 위상을 직접 측정할 수 없는가?
