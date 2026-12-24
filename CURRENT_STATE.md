@@ -10,4 +10,4 @@
 
 - Release screening is automated in read-only CI for tracked text and reachable main history. Findings need manual review; a passing scanner is not rights or confidentiality clearance.
 
-- D-5: constrained MAP derivation, plug-in versus continuous profiling, gradient and KKT boundary conditions, two-node independent educational calculation and tests. See unit verification for actual run status.
+- D-5: constrained MAP derivation, plug-in versus continuous profiling, gradient and KKT boundary conditions, two-node independent educational calculation and tests. Seven tests passed and both generated SVGs were reproduced twice byte-identically in Python 3.13.18. An independent SciPy L-BFGS-B calculation agreed with the profiled energies. The original manuscript solver was not rerun.

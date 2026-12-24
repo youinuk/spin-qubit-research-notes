@@ -100,6 +100,15 @@ $r=(2,2)$ µeV, $x=(0,20)$ nm, $K_{ij}=\exp[-(x_i-x_j)^2/(2\cdot20^2)]$ µeV², 
 
 *그림 D5-2. 각 부호 경로의 plug-in 및 profile energy 비교. 에너지는 생략된 공통 상수에 대한 상대적인 값이며 확률이 아니다.*
 
+실제 실행 결과 (공통 상수 생략):
+
+| Sign path | Plug-in | Grid minimum | Profile | Projected-gradient residual |
+| --- | ---: | ---: | ---: | ---: |
+| (+,+) | 2.386589 | 2.388351 | 2.384348 | 1.73e-7 |
+| (+,−) | 9.731626 | 9.687656 | 9.685606 | 1.95e-7 |
+
+두 경로 모두 초기값보다 낮은 에너지를 얻었다. 이 예제에서 순위는 유지되며, 다른 데이터에서는 순위가 바뀔 수 있다. 별도의 SciPy L-BFGS-B 계산에서도 동일한 두 최소값을 수치 정밀도 내에서 확인했다. 연속 전역 최적해를 증명하거나 연구의 frozen 결과를 재현한 것은 아니다.
+
 [수치 출력](code/d5/outputs/D5_examples.json)에서 각도, energy, projected-gradient residual 및 grid 비교를 확인할 수 있다. 두 부호 후보의 likelihood가 같아지는 관측 대칭과 prior가 서로 다른 sign path에 선호도를 부여하는 효과를 구별한다.
 
 ## D-5.7. MAP와 posterior mass는 왜 다른가?
