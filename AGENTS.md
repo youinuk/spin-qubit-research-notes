@@ -7,3 +7,8 @@
 - Include executable examples, meaningful tests, figure generation, provenance and verification. Preserve legacy assets and write regenerated figures separately. Verify paths, XML, equations and numerical outputs. Do not claim an execution without evidence.
 - Public-release gate: exclude personal records, raw conversations, learner answers and evaluations, confidential referee material, unpublished/restricted results, private metadata and unauthorized third-party material. Review text, code, figure metadata, manifests, rights and Git history. Use fresh independent history for approved files only.
 - Use one coherent branch/PR per batch, root CURRENT_STATE for document status and next task. Report results and blockers in GitHub; brief chat only.
+
+## Review and reader experience
+
+- Begin each note with prerequisites, a scientific question and a one-sentence takeaway. Keep a single H1 and consistent numbered H2 sections. Explain symbols, units and basis/sign conventions before using them. Link review notes to detailed units and executable scripts; retain full derivations and substantive scientific examples.
+- Review physical assumptions, equation consistency, source versions, evidence limits and reader comprehension before extending a topic. Distinguish AI-assisted screening, independent expert review, programmatic checks and actual experimental validation. Record remaining uncertainties, not just test counts.
