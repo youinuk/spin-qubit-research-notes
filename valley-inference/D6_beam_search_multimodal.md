@@ -39,7 +39,7 @@ $$
 4. 누적 비용으로 정렬하고 상위 $B$개 prefix만 유지한다. 동일 비용의 tie ordering은 미리 정한다.
 5. 마지막 node에서 살아남은 경로와 비용을 반환한다.
 
-이 구현의 후보 확장 횟수는 대략 $O(NB)$, lag 항 계산은 $O(L)$이다. 단순 전체 정렬은 단계당 $O(B\log B)$ 비교가 필요하며 prefix 복사 비용은 구현에 따라 추가된다. Beam width $B$는 확률 질량이나 HPD 수준이 아니다. 폭을 늘리면 더 많은 prefix를 보지만 일반적인 beam에서 최종 비용이 폭에 대해 단조 감소한다는 정리도 없다. 특정 작은 예제의 단조 결과를 일반화하지 않는다.
+이 구현의 후보 확장 횟수는 대략 $O(NB)$, lagged 항만 계산하는 구현의 비용은 $O(L)$이다. 제공된 교육용 코드는 간결성을 위해 전체 prefix와 zero-padded row를 사용하므로 이 비용 상한을 최적화한 구현은 아니다. 단순 전체 정렬은 단계당 $O(B\log B)$ 비교가 필요하며 prefix 복사 비용은 구현에 따라 추가된다. Beam width $B$는 확률 질량이나 HPD 수준이 아니다. 폭을 늘리면 더 많은 prefix를 보지만 일반적인 beam에서 최종 비용이 폭에 대해 단조 감소한다는 정리도 없다. 특정 작은 예제의 단조 결과를 일반화하지 않는다.
 
 ![Beam width and fixed-angle optimum](figures/D6-01_beam_budget.svg)
 
@@ -74,13 +74,26 @@ $$
 
 반례의 해석은 다음과 같다. 작은 prefix 비용만 보고 branch를 제거하면 미래의 큰 $a_i$와 결합할 때 생기는 비용을 반영하지 못한다. 폭 512는 이 예제의 모든 quotient path를 유지할 수 있어 완전탐색과 일치한다. 이 결과로 실제 140-node 연구의 completeness를 주장하지 않는다.
 
+실행 결과 (동일한 fixed-angle energy):
+
+| 탐색 | 최종 에너지 | 정확한 최솟값 도달 | 최적 prefix 첫 탈락 (0-based) |
+| --- | ---: | --- | --- |
+| Beam 1 | 16.675363 | 아니오 | 3 |
+| Beam 2 | 16.413758 | 아니오 | 3 |
+| Beam 4 | 14.074934 | 예 | — |
+| Beam 8, 16, 512 | 14.074934 | 예 | — |
+| 완전탐색 (512 paths) | 14.074934 | 예 | — |
+| Exact lag-3 DP | 14.074934 | 예 | — |
+
+Beam 1의 네 번째 node ($x=30$ nm) 부호는 최적 경로와 다르다. Beam 2 역시 이 node에서 최적 prefix를 제거한다. 이 예제에서는 width 4로 충분하지만, 다른 입력이나 연속 profiling을 포함한 문제에서 같은 폭을 보장하지 않는다.
+
 [수치 결과 및 경로](code/d6/outputs/D6_examples.json).
 
 ## D-6.6. Reflection을 이용한 이산 후보 개선
 
 연속 구간 $I$에 대해 $s'_i=-s_i$ ($i\in I$), 그 밖에서는 $s'_i=s_i$로 정한다. 고정 각도에서 이는 허수부만 반사하므로 $r,u,\cos\varphi$를 보존한다. 단, local reflection은 일반적으로 GP energy와 $Q_v$를 보존하지 않는다.
 
-교육용 코드에서는 첫 node 이후의 모든 연속 구간을 반사하여 낮은 fixed-angle energy를 찾는 단순 local search를 구현한다. 엄격한 개선만 수용하고 최대 반복 수를 둔다. 이는 아래 v2의 구조적 아이디어를 보여 주되 원래 후보 선정·continuous profiling·cap 규칙을 재현하지 않는다. 반사 이웃에 대한 local optimum은 전역 최적을 보장하지 않는다.
+교육용 코드에서는 첫 node 이후의 모든 연속 구간을 반사하여 낮은 fixed-angle energy를 찾는 단순 local search를 구현한다. 엄격한 개선만 수용하고 최대 반복 수를 둔다. 이는 아래 v2의 구조적 아이디어를 보여 주되 원래 후보 선정·continuous profiling·cap 규칙을 재현하지 않는다. 반사 이웃에 대한 local optimum은 전역 최적을 보장하지 않는다. 이 예제에서는 beam 1의 경로를 한 번 반사하여 16.675363에서 14.074934로 낮추고 정확한 이산 최적 경로에 도달했다.
 
 ## D-6.7. 원고의 두 탐색 문제와 v2/v3
 
