@@ -47,8 +47,8 @@ Related public research: [spin-valley_model](https://github.com/youinuk/spin-val
 - [D-4 Gaussian processes and covariance](valley-inference/D4_gaussian_process.md) · [Run examples](valley-inference/code/d4/RUN.md)
 - [D-5 Inverse problems and MAP estimation](valley-inference/D5_inverse_problem_map.md) · [Run examples](valley-inference/code/d5/RUN.md)
 - [D-6 Beam search and multimodal inference](valley-inference/D6_beam_search_multimodal.md) · [Run examples](valley-inference/code/d6/RUN.md)
-- D-7 Hessian and constrained Laplace approximation (next)
-- D-8 Valley dynamics and posterior propagation
+- [D-7 Hessian and constrained Laplace approximation](valley-inference/D7_constrained_laplace.md) · [Run examples](valley-inference/code/d7/RUN.md)
+- D-8 Valley dynamics and posterior propagation (next)
 - D-9 Implementation, verification and limitations
 
 ## Part E — Computational methods
