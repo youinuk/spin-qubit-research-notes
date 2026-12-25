@@ -1,0 +1,5 @@
+id,classification,source,verification_level,path
+D7_constrained_laplace.py,new_educational,D5 energy and local quadratic integrals,finite_differences_and_quadrature,D7_constrained_laplace.py
+generate_figures.py,new_educational,synthetic local mass and inward slopes,repeat_generation,generate_figures.py
+D7-01_mode_mass.svg,new_educational,synthetic separated basin model,repeat_generation,../../figures/D7-01_mode_mass.svg
+D7-02_boundary_mass.svg,new_educational,one-sided quadratic integral,repeat_generation,../../figures/D7-02_boundary_mass.svg
