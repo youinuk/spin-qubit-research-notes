@@ -1,0 +1,14 @@
+test_boundary_integral (test_D7_constrained_laplace.TestD7.test_boundary_integral) ... ok
+test_conjugation (test_D7_constrained_laplace.TestD7.test_conjugation) ... ok
+test_correlated_boundary (test_D7_constrained_laplace.TestD7.test_correlated_boundary) ... ok
+test_exact_hessian (test_D7_constrained_laplace.TestD7.test_exact_hessian) ... ok
+test_indefinite_rejected (test_D7_constrained_laplace.TestD7.test_indefinite_rejected) ... ok
+test_interior_mass (test_D7_constrained_laplace.TestD7.test_interior_mass) ... ok
+test_large_slope (test_D7_constrained_laplace.TestD7.test_large_slope) ... ok
+test_log_normalization (test_D7_constrained_laplace.TestD7.test_log_normalization) ... ok
+test_zero_slope (test_D7_constrained_laplace.TestD7.test_zero_slope) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.085s
+
+OK

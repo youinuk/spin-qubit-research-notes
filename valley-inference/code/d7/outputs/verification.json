@@ -1,0 +1,12 @@
+{
+  "python": "3.13.18",
+  "numpy": "2.3.5",
+  "matplotlib": "3.10.8",
+  "svg_sha256": {
+    "D7-01_mode_mass.svg": "b68991618d4f495f64bd7b9c5d17417f145b4dc61d90544d2d389f144ee65209",
+    "D7-02_boundary_mass.svg": "e1c8f508940257ca117152c87b1d8a2fdbd6aff6c2167b9d8ec54bcacb1ccab9"
+  },
+  "svg_xml_pass": true,
+  "regeneration_match": true,
+  "tests_passed": 9
+}
