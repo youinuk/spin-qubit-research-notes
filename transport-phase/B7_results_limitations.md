@@ -173,6 +173,14 @@ Strong/high-wrap는 source discrepancy의 약 34/58배 RMS. Raw wrap exposure와
 
 향후 방향(제안, 이미 검증한 결과 아님): 1) 실제 별도 calibration/test Ramsey measurements로 generalization 검증, oracle 대신 측정 불확실성을 포함한 held-out likelihood/phase error; 2) correction의 duration dependence와 nuisance uncertainty 검증; 3) candidate coverage와 initialization robustness를 분리하여 더 다양한 route/readout/mismatch 조건에서 확인. 논문을 다시 작성하는 작업이 아니라 연구 내용을 설명할 때 설명할 현실적인 후속 방향이다.
 
+### 연구 기여를 과장 없이 정의하기
+
+- **입증한 것:** 실험 자료에 의해 조건화된 자체 합성 calibration benchmark에서 물리적 timing constraint의 apparent benefit과 historical initializer의 representative sensitivity를 분리한다. 공통 family winding offset에 대한 불변성은 algebraic property이고, 동일 관측/후보 예산의 개선 결과는 원고에 보고된 수치 증거이다.
+- **입증하지 않은 것:** QuTech의 원전 분석에 오류가 있다는 주장, 실험 장치의 phase fidelity 개선, 새로운 spin 현상 발견, 모든 profile 또는 표준 phase-unwrapping/relative-phase estimator 대비 우월성. 자체 v4.6 convention에서 발견된 수치 취약점이라는 사실을 명시한다.
+- **일반화와 독창성의 추가 검증:** 첫 경로 branch-cut distance 및 다양한 profile/route/readout 조건의 sweep, 공통 winding offset을 명시적으로 탐색하는 initializer, 표준 relative-phase 또는 circular-fit 접근과 동일 예산 비교, 실제 independent measured Ramsey routes의 검증. 이들은 제안이며 현재 완료된 결과가 아니다.
+
+따라서 연구의 의미는 물리 기반 역문제에서 수치 초기화가 물리적 제약의 성능 평가를 혼동시킬 수 있다는 진단과 개선이다. 단순한 자체 구현 수정과 일반 방법론적 기여의 차이는 불변성 증명 및 독립 조건에서의 비교 검증으로 평가해야 한다. 원고의 현재 결과만으로 새 알고리즘의 일반적 독창성이나 실험 효과가 확정된 것은 아니다.
+
 ## B-7.13. 개념 질문과 해설
 
 **Q. What is the main finding of the transport-phase study?**

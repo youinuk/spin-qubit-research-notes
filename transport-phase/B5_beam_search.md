@@ -26,7 +26,7 @@ Beam search는 위상 후보 배열을 반환한다. Initializer는 각 배열�
 
 기울기 $s_i=(z_i-z_{i-1})/(x_i-x_{i-1})$로 두면 첫 구간 비용은 $10^{-4}s_1^2$, 그 이후 비용은 $(s_i-s_{i-1})^2$이다. 점수를 누적하여 가장 낮은 beam_width개를 유지한다. 이 함수는 공개 profile 모양을 직접 사용하지 않는다. 0.10 rad와 $10^{-4}$는 알고리즘의 허용치/가중치이다.
 
-**실제 함수 전체 (R8, 변경 없이 인용):**
+**R8 동작 요약 (교육용 의사코드, 원본 소스 발췌 아님):**
 
 ```text
 Educational algorithm outline (not a source-code excerpt):
@@ -37,6 +37,14 @@ Retain the best candidates up to the beam-width budget, with a deterministic tie
 ```
 
 \`sequence + [value]\`는 새 리스트를 만들어 후보 간 기존 prefix가 변경되지 않게 한다. \`sort\` 후 slicing은 score가 낮은 후보만 보존한다. 확장할 후보가 없으면 \`np.unwrap(y)\` 하나를 반환하는 fallback이 있다. 이 fallback까지 물리적 정답을 보장하는 것은 아니다. 함수 자체 기본 beam_width는 20이지만 E2 호출에서 명시적으로 40을 전달한다.
+
+### 왜 첫 winding convention이 문제인가? (source versus numerical mechanism)
+
+이 함수는 QuTech의 원본 $f_L$ 추출 코드가 아니라 Paper 1 자체의 이전 v4.6 calibration 구현이다. nominal 첫 경로가 $\pi$ 근처인 것은 합성 truth 생성 단계의 결과이고, 첫 winding을 0으로 고정하는 것은 그 뒤 관측 위상을 lift할 때의 선택이다. 두 원인을 혼동하지 않는다.
+
+예를 들어 nominal phase 3.11516 rad에 0.04 rad의 작은 관측 위상 오차가 더해지면 3.15516 rad이고, $[-\pi,\pi)$ representative는 약 -3.12803 rad이다. 첫 lift가 이 값을 그대로 사용하면 물리적으로 작은 오차가 약 $-2\pi+0.04$ rad의 absolute target 이동으로 나타난다. 상대 winding이 올바른 후보라면 family 전체가 공통 $2\pi m$만큼 이동할 수 있다. 이는 모든 후보가 반드시 상대적으로 옳다는 주장과 다르다.
+
+Periodic count likelihood는 각 위상에 정수 $2\pi$를 더해도 같은 확률을 예측한다. 그러나 absolute ridge least-squares initializer는 그 representative에 불변하지 않다. 이 때문에 제한된 시작점과 local optimizer가 서로 다른 결과를 낼 수 있다. [B-5.6](#b-56-실제-anchor-aware-initializer-target과-design을-동시에-차분)의 family-wise design/target 차분은 공통 offset에 정확히 불변이다. Candidate pool, relative winding coverage, optimizer와 최종 likelihood의 다른 한계까지 자동으로 해결하는 것은 아니다. [B-1](B1_larmor_phase.md)의 자료 출처 구분을 함께 읽는다.
 
 ## B-5.3. 작은 예제로 따라가기
 

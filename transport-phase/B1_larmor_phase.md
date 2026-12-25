@@ -177,6 +177,14 @@ B4는 정적 합성 데이터 생성에 동일한 프로파일과 명목 타이�
 
 **중요한 자료 구분:** 원고의 65점 주파수 프로파일은 공개된 실험 처리 자료이며, 위치 간격은 비균일하다. 독립 원시 측정 65개나 각 점의 오차막대를 제공하는 자료로 해석하지 않는다. 경로별 Ramsey 관측은 합성이다. 원고 Fig. 1(a)는 운용 구간 32.4–106.1 nm와 이 프로파일을 표시한다.
 
+### 자료 출처와 연구 문제의 경계
+
+Paper 1은 QuTech 원전의 Larmor-frequency 추출 알고리즘을 수정한 연구가 아니다. 공개된 65점 processed $f_L(x)$와 oscillation refit 자료, 공개 Ramsey trace에서 추정한 readout quality를 사용하여 **별도의 transport-phase calibration 역문제**를 구성한다. 경로 endpoint, 이동 시간, shot allocation, 모델 B2/B3/B4 및 이후 B3D/B3T는 연구 자체의 benchmark 설계이다. 각 경로의 truth phase는 프로파일 적분으로 계산하며, Ramsey count는 그 phase와 readout scenario를 이용해 생성한다. 따라서 실제 QuTech 경로별 위상을 새롭게 측정하거나 원전의 분석 실패를 재현한 것은 아니다.
+
+Frozen static nominal 설정의 첫 long route는 $32.4\to38.07$ nm (왕복), 기준 편도 77.76 nm/96 ns이다. 원고 보고 nominal phase $3.11516$ rad는 $\pi$보다 약 0.02643 rad 작다. 이는 실험 기반 프로파일과 자체 경로/시간 설정의 결합에서 나타나는 branch-cut 근접성이다. 첫 관측 winding을 0으로 고정하는 코드는 이 truth phase를 생성하지 않는다. 합성 count에서 추정한 대표 위상을 lift하는 **후속 초기화 단계**에서 작동한다. 구체적 mechanism은 [B-5](B5_beam_search.md), 연구 기여 범위는 [B-7](B7_results_limitations.md) 참조.
+
+근거: 원고 Sec. II 및 frozen route-generalization 설정의 evidence labels (released processed experimental data / source-conditioned measurement-quality scenario / synthetic scenario counts). Nominal phase는 원고 보고값이며 여기서 frozen profile 적분을 새로 실행하지 않았다.
+
 ## B-1.6. 코드 연결: 수치 적분의 최소 예제
 
 예를 들어 0, 15, 30 nm의 위치에서 각각 40, 60, 80 MHz인 **가상의 선형 프로파일**을 생각한다. 적분 면적은 1800 MHz·nm, 왕복 위상은 약 27.9253 rad이다. 이는 위에 유도한 $\gamma$를 적용한 교육용 수치이며 원고의 경로별 결과가 아니다.

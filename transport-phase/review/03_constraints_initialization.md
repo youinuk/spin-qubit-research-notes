@@ -30,6 +30,8 @@
 
 Validation에서 설정을 선택하면 training+validation 9개로 다시 적합합니다. Test 경로는 적합에 사용하지 않습니다. 별도의 anchor routes에서 추정한 위치·주파수 오프셋 및 공통 위상 기준은 적합 전에 고정합니다. 이 anchor routes는 뒤에서 설명할 winding 기준점과는 역할이 다릅니다.
 
+**연구 범위:** 공개된 QuTech 프로파일과 readout 조건은 실험 기반 입력이지만, 경로별 truth 및 Ramsey counts는 자체 합성 benchmark이다. 첫 nominal long-route phase의 branch-cut 근접성은 그 경로 설계와 profile의 결합에서 발생한다. 첫 winding=0 convention은 QuTech 원전 분석 코드가 아니라 자체 historical initializer의 규약이다. 연구의 핵심은 이 규약과 absolute linear fit의 조합이 만드는 numerical sensitivity를 제거하고 물리 제약의 효과와 구분하는 것이다. 실제 장치 또는 다른 분석법 대비 효과는 별도 검증이 필요하다. [상세 자료 경계](../B1_larmor_phase.md) · [초기화 mechanism](../B5_beam_search.md) · [연구 한계](../B7_results_limitations.md).
+
 ## 2. 왜 여러 모델을 비교하는가?
 
 앞에서 배운 이동 위상은
