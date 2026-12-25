@@ -123,6 +123,19 @@ $$
 
 2D one-boundary 예제: $g_a=3$, $h=4$, $M=2$, $b=1.2$. Schur complement는 $h_*=3.28$이다. 코드에서는 자유방향을 해석적으로 적분한 공식과 원래 두 방향을 직접 quadrature한 결과를 비교한다. 또한 독립적인 큰 slope 1D 적분과 $1/g$ 극한을 검산한다. 원고 결과가 아닌 합성 계산이다.
 
+실행 결과:
+
+| 검증 항목 | 결과 |
+| --- | ---: |
+| Exact Hessian과 central difference 최대 절대 차이 | 2.44e-9 |
+| 두 interior basin의 질량비 | 3.6787944117 |
+| 정규화 질량 (basin 1, basin 2) | (0.213730, 0.786270) |
+| 2D one-boundary 해석 적분 | 0.472165982784213 |
+| 독립 2D quadrature | 0.472165982784266 |
+| 최대 절대 차이 (위 2D 적분) | 5.31e-14 |
+
+1D inward slope 0, 1, 3, 10, 100의 해석 적분도 독립 quadrature와 상대 허용오차 1e-10 이내에서 일치한다. 이는 국소 quadratic 적분의 검증이며 비선형 연구 posterior 전체의 정확성 검증은 아니다.
+
 [계산 결과](code/d7/outputs/D7_examples.json).
 
 ## D-7.8. Finite-catalog posterior와 HPD
