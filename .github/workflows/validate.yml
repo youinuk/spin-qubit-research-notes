@@ -45,6 +45,19 @@ jobs:
           diff -qr "$tmp/first" "$tmp/second"
           git diff --exit-code
 
+      - name: Run Paper 1 Round 2 educational checks
+        working-directory: transport-phase/review/round2
+        run: |
+          python -m unittest discover -s tests -v
+          tmp="$(mktemp -d)"
+          python plot_r2_1_figures.py --output-dir "$tmp/first"
+          python plot_r2_2_figures.py --output-dir "$tmp/first"
+          python plot_r2_1_figures.py --output-dir "$tmp/second"
+          python plot_r2_2_figures.py --output-dir "$tmp/second"
+          diff -qr "$tmp/first" "$tmp/second"
+          python -c 'from pathlib import Path; from xml.etree import ElementTree as ET; import sys; files=sorted(Path(sys.argv[1]).glob("*.svg")); assert len(files)==11; [ET.parse(p) for p in files]; print("11 regenerated SVGs parsed")' "$tmp/first"
+          git diff --exit-code
+
   valley-validate:
     runs-on: ubuntu-latest
     timeout-minutes: 15

@@ -1,0 +1,18 @@
+{
+  "README_R2.md": "11c4005b031f2fa945ba897d504772ef1e8f866f17864927d0361a98d0cc81fd",
+  "plot_r2_1_figures.py": "aa2f08a9f3e8ea32e7eccfffd93959c50e0c726f01b9e28e804c66c53186733d",
+  "plot_r2_2_figures.py": "95fd7ee79311890d303f2d1b0945b5d650e9224975abe88193a710cd442c9e5b",
+  "r2_01_workflow_routes_observation.md": "cb141576b0a979337bdce1281997ab622cff283a3a66dc41186566ef1c13ea6d",
+  "r2_02_nuisance_beam_b3d_b3t.md": "947fe25edfbcc47bdac05bf998d0562b9ded2df9301a7bbaad451823b90ee33a",
+  "r2.1_01_workflow_7steps.svg": "3828f9d70a13d8f2d660c9f959d83d63746319763c2cd668dd8c9ddbdc2e218d",
+  "r2.1_02_profile_and_routes.svg": "bb6f50a92acf22df13cce6457a2ecba4e499178c5ef8a4bd9810dddc511e11cb",
+  "r2.1_03_pchip_vs_linear.svg": "055c69b0429a7e4f1addabd0dbdd62d04ef388a56f714fa41a2fd2747bdd3cf3",
+  "r2.1_04_nll_vs_sse.svg": "2244c435df80bb0023e008fe345fbc4a7d7f0a7a7c5d1dec30fe04b348a024e0",
+  "r2.1_05_quad_init_opt.svg": "13108ac4f9c2be9695dee16363aa3de87f76e0c7f0e013285a0d7c3cab2dde8b",
+  "r2.1_06_unwrapped_ls_and_nuisance.svg": "abdb7cb873041ea4c4813767d7ac6ce9d42672b1b7cda02ad8da8b4c11b69cb8",
+  "r2.2_01_families_and_beam.svg": "39ef21983d62d3830f884d929e04aa0d3c772dcfb7f8817eca96fe68288e97c8",
+  "r2.2_02_shift_and_gauge.svg": "abeed0110eca42cb950417f769eef379cd82deb45c87dbcb0d5d117bb2c1b8b0",
+  "r2.2_03_design_matrix_and_mimic.svg": "af3e0a0061f16efa89c8c2461a79bae7b99d0ae6b12eb1a6f5536803737ed649",
+  "r2.2_04_ridge_geometry_and_example.svg": "e588e39087a41f7d0f1e2a64207ade0d028bec4bb459ba819842ecab0df1177f",
+  "r2.2_05_ridge_offset_mcnemar.svg": "7812d6dc253acc2ab37288fb335305761928811e26328c7f7fa345aba028856f"
+}

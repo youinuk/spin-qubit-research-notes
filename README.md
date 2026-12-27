@@ -31,6 +31,14 @@ Korean explanations with English technical terms and code. Learn the physics, de
 
 [Run all educational examples](transport-phase/code/RUN.md) · [Verification](transport-phase/code/VERIFICATION.md) · [Provenance](transport-phase/code/provenance.csv) · [Reduced review implementation](transport-phase/review/reconstruction/RUN.md).
 
+### Workflow and implementation review (Round 2)
+
+- [R2-1 Workflow, forward phase and Ramsey counts](transport-phase/review/round2/r2_01_workflow_routes_observation.md)
+- [R2-2 Nuisance fitting, branch search and initialization](transport-phase/review/round2/r2_02_nuisance_beam_b3d_b3t.md)
+- R2-3 Anchor-aware implementation, validation/refit and one-seed walkthrough (planned).
+
+[Run and regenerate](transport-phase/review/round2/RUN.md) · [Technical review and verification](transport-phase/review/round2/VERIFICATION.md).
+
 ## Part C — Spin–valley physics
 
 Available review notes: [Silicon valleys](spin-valley/review/01_silicon_valley.md), [Four-level Hamiltonian](spin-valley/review/02_spin_valley_4level.md), [Results and limitations](spin-valley/review/03_results_and_limitations.md).

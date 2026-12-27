@@ -1,0 +1,22 @@
+{
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "matplotlib": "3.10.8",
+  "tests_passed": 7,
+  "svg_xml_pass": true,
+  "repeat_hash_match": true,
+  "svg_sha256": {
+    "r2.1_01_workflow_7steps.svg": "914997c4a60f0190582f8ef9845cad66704f5614cebbff1e63f7e2b420180f1c",
+    "r2.1_02_profile_and_routes.svg": "69503050ee4d14e3f961a2d11781db11134fbdb63c4b7c311d4b962a55821447",
+    "r2.1_03_pchip_vs_linear.svg": "75c2b7a3ca2c32d1b263d21d7645e73f80a3c9581a66c24af01e829ae4f27ca1",
+    "r2.1_04_nll_vs_sse.svg": "16a87850d13a80add93ed4a3cf882d04cc0db8795ed486c7e38cad4f3eddac08",
+    "r2.1_05_quad_init_opt.svg": "93b66b5077834ee14a47dc4cea0a1443ab6992d7de95194fa416e920f78a6fc9",
+    "r2.1_06_unwrapped_ls_and_nuisance.svg": "c2f83a6a394615b1d84b32db0407757150229cc6e15dbc1fc9bb962f2885203b",
+    "r2.2_01_families_and_beam.svg": "4a73ecc39c7666433d8c7f74d88817ab97d225ba576bc024150a982d05a3a176",
+    "r2.2_02_shift_and_gauge.svg": "e37e9aecf729889db45fd11cee64fef86ac81b277498b09e324ebc015126c219",
+    "r2.2_03_design_matrix_and_mimic.svg": "3bfa4bff427434282851eb53d07b7f9632047756ea854f39fba7a3394577bb44",
+    "r2.2_04_ridge_geometry_and_example.svg": "9a137c3f99decdeb15b4318dcde9dc14479fc1c2e55c4d639978476681b6d3c3",
+    "r2.2_05_ridge_offset_mcnemar.svg": "95785b86ee5ca163ad0c56bc50a5ad3b2f5d91837688033a86813b2231cad2f0"
+  }
+}
