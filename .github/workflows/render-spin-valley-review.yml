@@ -1,0 +1,31 @@
+name: Spin valley render review
+on:
+  push:
+    branches:
+      - review/spin-valley-rendering
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Verify the unchanged Bloch SVGs using Python
+        run: python transport-phase/review/generate_ramsey_bloch.py --check
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install preview-only dependencies
+        run: |
+          npm install --no-save --no-package-lock markdown-it@14.1.0 mathjax-full@3.2.2 playwright@1.51.1
+          npx playwright install chromium
+      - name: Render both complete Markdown chapters
+        run: node render_spin_valley_review.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spin-valley-render-preview
+          path: render-preview/
