@@ -43,3 +43,5 @@ node transport-phase/review/generate_ramsey_bloch.mjs --output-dir ./ramsey-bloc
 ```
 
 This is a new educational geometry example, not an original device waveform, measured data or a frozen research benchmark. No legacy SVG bytes were replaced. CI also checks SVG XML and file links.
+
+Independent SU(2) cross-check (NumPy, direct Pauli-matrix exponentials): all four computed spinors give the same Bloch coordinates and probabilities as the Rodrigues rotations, with floating-point differences below 1e-12. The projected camera basis determinant is 1 within floating-point precision. This is separate from the generator's 78 assertions.

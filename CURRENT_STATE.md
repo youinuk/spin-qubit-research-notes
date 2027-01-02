@@ -1,6 +1,6 @@
 # CURRENT_STATE — Research notes
 
-2026-12-27 KST. Public research notes.
+2027-01-02 KST. Public research notes.
 
 - Detailed units: A 3/3, B 7/7, C 0/8, D 7/9, E 0/4, F 0/6. Six B/C review summaries and two Paper 1 Round 2 implementation-review units (2/3).
 - First technical/editorial screening across the original 18 notes: add prerequisites and takeaways, improve navigation, reconcile stale R8 evidence statements, clarify GaAs/valley assumptions and four-level energy ordering, remove personal study instructions. This is an AI-assisted first pass, not an independent expert peer review or exhaustive numerical audit.
