@@ -2,41 +2,49 @@
 
 **선행 지식 / Prerequisites:** [이동 위상](01_spin_phase.md)
 
-**핵심 결론 / Takeaway:** Ramsey 분석 방향과 winding ambiguity를 구별한다.
+**핵심 질문:** 같은 free evolution에서 분석 펄스만 바꾸어 어떻게 상대 위상을 추정하는가?
+
+**핵심 결론 / Takeaway:** 분석 펄스로 펄스 전 Bloch vector의 성분을 z 판독 확률로 변환합니다. 이 확률로 상대 위상의 대표값을 추정할 수 있지만, 회전 횟수(winding)는 단독으로 결정할 수 없습니다.
 
 개념과 계산을 복습하기 위한 요약 노트. 그림 및 수치는 교육용 예제와 연구 보고값을 구별한다.
 
 ## 1. 왜 위상을 직접 측정할 수 없는가?
 
-$$
-|\psi\rangle=\frac{|\uparrow\rangle+e^{i\phi}|\downarrow\rangle}{\sqrt2}.
-$$
+```math
+|\psi\rangle=\frac{|\uparrow\rangle+e^{i\phi}|\downarrow\rangle}{\sqrt{2}}
+```
 
 이 상태를 z축 기준으로 바로 측정하면 각 진폭의 절댓값 제곱을 얻습니다.
 
-$$
-P_\uparrow=P_\downarrow=\frac12.
-$$
+```math
+P_{\uparrow}=P_{\downarrow}=\frac{1}{2}
+```
 
 문제는 상대 위상이 어떤 값이든 이 확률이 동일하다는 것입니다.
-
 
 ![02 z projection](figures/02_z_projection.svg)
 
 *세 상태의 방향은 다르지만 z축 측정 확률은 모두 50%입니다.*
 
+그렇다면 이론적으로 다른 방향에서 측정하면 어떨까요?
 
-그렇다면 다른 방향에서 측정하면 어떨까요?
+x축의 양의 고유상태는 다음과 같습니다.
 
-x축의 고유상태 $|+x\rangle=(|\uparrow\rangle+|\downarrow\rangle)/\sqrt2$를 이용하면
+```math
+|+x\rangle=\frac{|\uparrow\rangle+|\downarrow\rangle}{\sqrt{2}}
+```
 
-$$
-P_{+x}=|\langle+x|\psi\rangle|^2
-=\left|\frac{1+e^{i\phi}}{2}\right|^2
-=\frac{1+\cos\phi}{2}.
-$$
+이 방향으로 projective measurement를 한다고 가정하면 +x 결과의 확률은 다음과 같습니다.
 
-이제 측정 확률이 상대 위상에 따라 달라집니다. **위상 정보를 측정 가능한 확률 정보로 변환한 것입니다.**
+```math
+P_{+x}=|\langle+x|\psi\rangle|^2=\left|\frac{1+e^{i\phi}}{2}\right|^2
+```
+
+```math
+P_{+x}=\frac{1+\cos\phi}{2}
+```
+
+이제 측정 확률이 상대 위상에 따라 달라집니다. **위상 정보를 측정 가능한 확률 정보로 변환한 것입니다.** 실제 Ramsey 실험에서는 중간 x축 측정이 아니라 두 번째 펄스와 마지막 z 판독으로 이 확률을 구현합니다. 그 과정은 2절에서 설명합니다.
 
 ## 2. 실제로 어떻게 측정 방향을 바꾸는가?
 
@@ -60,7 +68,7 @@ $$
 
 *각 행은 처음부터 반복하는 독립적인 측정 설정입니다. 분석 위상 α를 바꿀 때에는 두 번째 펄스만 바꿉니다.*
 
-실제 장치에서는 자기장 요동, charge noise, drift 등으로 shot마다 누적 위상이 달라질 수 있습니다. 따라서 nominal phase가 같다는 것과 실제 shot의 phase가 항상 같다는 것은 다릅니다. 네 설정을 비교할 때에는 다른 제어 조건과 위상 변동의 통계가 같다는 가정이 필요합니다. Paper 1의 nominal 합성 count model에서는 같은 경로와 realization의 truth phase를 분석 설정에 공통으로 사용합니다.
+실제 장치에서는 자기장 요동, charge noise, drift 등으로 shot마다 누적 위상이 달라질 수 있습니다. 따라서 nominal phase가 같다는 것과 실제 shot의 phase가 항상 같다는 것은 다릅니다. 네 설정을 비교할 때에는 다른 제어 조건과 위상 변동의 통계가 같다는 가정이 필요합니다. Paper 1의 nominal 합성 count model에서는 같은 경로와 realization의 truth phase를 분석 설정에 공통으로 사용합니다. 실제 위상 변동이 있다면, 이상적인 동일 판독 조건에서 반복 실험의 quadrature는 평균 cosine과 평균 sine을 추정합니다. 이 두 값으로 얻는 방향은 위상의 원형 평균 방향이며, 일반적인 산술평균과는 다를 수 있습니다.
 
 ### 2.2. 오른손 좌표계에서 첫 펄스와 free evolution
 
@@ -164,7 +172,7 @@ P_{\uparrow}-P_{\downarrow}=x
 z'=\mathbf{n}_{\alpha}\cdot\mathbf{r}=x\cos\alpha+y\sin\alpha
 ```
 
-| 분석 위상 α | 펄스 전 방향 | 최종 z′에 옮겨지는 펄스 전 좌표 | 두 번째 pulse |
+| 분석 위상 α | 분석 방향 (투영 기준) | 최종 z′에 옮겨지는 펄스 전 성분 | 두 번째 pulse |
 |---|---|---|---|
 | 0° | +x | x | Ry(−90°) |
 | 90° | +y | y | Rx(+90°) |
@@ -195,7 +203,12 @@ P_{\alpha}=\frac{1+z'}{2}=\frac{1+\cos(\phi-\alpha)}{2}
 \sqrt{3}/2 \\
 0
 \end{pmatrix}
-=\begin{pmatrix}
+```
+
+따라서 회전 후 벡터는 다음과 같습니다.
+
+```math
+\mathbf{r}'_0=\begin{pmatrix}
 0 \\
 \sqrt{3}/2 \\
 1/2
@@ -222,7 +235,12 @@ P_{\uparrow}=\cos^2(30^\circ)=\frac{3}{4}=0.75
 \sqrt{3}/2 \\
 0
 \end{pmatrix}
-=\begin{pmatrix}
+```
+
+따라서 회전 후 벡터는 다음과 같습니다.
+
+```math
+\mathbf{r}'_{\pi/2}=\begin{pmatrix}
 1/2 \\
 0 \\
 \sqrt{3}/2
@@ -264,7 +282,7 @@ H_{\mathrm{drive}}=\frac{\hbar\Omega}{2}(\cos\beta\,\sigma_x+\sin\beta\,\sigma_y
 
 예를 들어 α = 0°이면 β = −90°로 설정하여 −y축 주위 +90° 회전, 즉 Ry(−90°)를 구현합니다. α = 90°이면 β = 0°로 설정하여 Rx(+90°)를 구현합니다. 분석 위상은 단순한 사후 분석 변수가 아니라, 두 번째 펄스의 회전축을 선택하는 실험 설정입니다. 실제 장비의 microwave/IQ 구동 위상 기준과 부호에 따라 숫자 표기는 달라질 수 있습니다.
 
-이 단원의 그림과 계산은 minus-alpha 규약의 교육용 예제입니다. Paper 1의 R8 count model은 plus-alpha 규약과 공통 phase offset을 사용하므로, 실제 코드의 sine 차분 순서는 반대입니다. 자세한 구현 규약은 [B-2](../B2_ramsey_measurement.md)를 참고합니다. 이는 QuTech 장비의 실제 pulse waveform을 검증한 결과가 아닙니다.
+이 단원의 그림과 계산은 minus-alpha 규약의 교육용 예제입니다. Paper 1의 R8 count model은 plus-alpha 규약과 공통 phase offset을 사용하므로, 실제 코드의 sine 차분 순서는 반대입니다. 구체적인 위상 복원식은 3절에서 비교합니다. 자세한 구현 규약은 [B-2](../B2_ramsey_measurement.md)를 참고합니다. 이는 QuTech 장비의 실제 pulse waveform을 검증한 결과가 아닙니다.
 
 ### P에서 A와 C는 무엇인가?
 
@@ -292,53 +310,109 @@ A는 진동의 중심(center), C는 중심에서 극값까지의 진폭(amplitud
 
 ## 3. 왜 여러 분석 위상을 사용하는가?
 
-$\cos\phi=\cos(-\phi)$이므로 x축 측정만 하면 +φ와 −φ를 구별할 수 없습니다. y축 측정까지 하면 $\sin\phi$의 부호를 알아낼 수 있습니다.
-
+cos φ = cos(−φ)이므로 +x 방향에 해당하는 분석 설정만으로는 +φ와 −φ를 구별할 수 없습니다. +y 방향에 해당하는 분석 펄스를 사용하면 sin φ의 부호도 알아낼 수 있습니다. 두 설정 모두 실제 판독은 z-basis에서 수행합니다.
 
 ![02 measurement axes](figures/02_measurement_axes.svg)
 
-*x 성분은 같지만 y 성분은 반대인 두 상태. 두 방향의 정보를 얻으면 원 위의 방향을 구할 수 있습니다.*
+*x 성분은 같지만 y 성분은 반대인 두 상태. 두 방향의 정보를 얻으면 원 위의 방향을 구할 수 있습니다. 그림의 x/y 측정 확률은 2.3절에서 설명한 펄스 전의 유효 측정 확률입니다.*
 
-
-| 분석 위상 | 이상적인 측정 확률 |
+| 분석 위상 α | 이상적인 spin-up 확률 |
 |---|---|
-| $0$ | $(1+\cos\phi)/2$ |
-| $\pi/2$ | $(1+\sin\phi)/2$ |
-| $\pi$ | $(1-\cos\phi)/2$ |
-| $3\pi/2$ | $(1-\sin\phi)/2$ |
+| 0° | (1 + cos φ)/2 |
+| 90° | (1 + sin φ)/2 |
+| 180° | (1 − cos φ)/2 |
+| 270° | (1 − sin φ)/2 |
 
-따라서
+이상적인 경우 반대 방향의 확률을 서로 빼면 두 성분을 얻습니다. 아래에서 확률의 아래첨자는 분석 위상(rad)을 뜻합니다.
 
-$$
-P_0-P_\pi=\cos\phi,\qquad P_{\pi/2}-P_{3\pi/2}=\sin\phi.
-$$
+```math
+P_0-P_{\pi}=\cos\phi
+```
 
-두 성분으로부터 원 위의 방향을 구하는 함수가 atan2입니다. 실제 측정에서는 유한한 측정 횟수 때문에 이 값에도 오차가 있습니다.
+```math
+P_{\pi/2}-P_{3\pi/2}=\sin\phi
+```
+
+### 3.1. 측정 확률에서 대표 위상을 복원하기
+
+2절의 일반적인 교육용 확률 모델에서는 중심 A와 진폭 C가 네 설정에 공통이라고 가정합니다. C > 0이면 다음 두 정규화된 차분으로 cosine 및 sine 성분을 추정할 수 있습니다. 진폭 C와 혼동하지 않도록 두 차분을 X와 Y로 표기합니다.
+
+```math
+X=\frac{P_0-P_{\pi}}{2C},\qquad
+Y=\frac{P_{\pi/2}-P_{3\pi/2}}{2C}
+```
+
+공통 중심 A는 차분에서 소거됩니다. 이상적인 고정 위상에서는 X = cos φ, Y = sin φ입니다. 이 두 성분을 이용해 대표 위상을 구합니다.
+
+```math
+\hat{\phi}=\mathrm{atan2}(Y,X)
+```
+
+atan2는 (X, Y)의 사분면을 고려해 방향을 반환하는 함수입니다. 2.4절의 60° 예제에서는 A = C = 0.5이므로 다음과 같습니다.
+
+```math
+X=0.75-0.25=\frac{1}{2},\qquad
+Y=\frac{\sqrt{3}}{2}
+```
+
+```math
+\hat{\phi}=\mathrm{atan2}\left(\frac{\sqrt{3}}{2},\frac{1}{2}\right)=\frac{\pi}{3}
+```
+
+즉, 네 설정에서 얻은 z 판독 확률만으로 원래 적도면 방향 60°를 복원했습니다. 실제 유한 shot에서는 count를 통해 확률을 추정하므로 X와 Y가 정확히 단위원 위에 있지 않을 수 있습니다. 두 차분이 모두 0이면 방향은 정의되지 않습니다. 진폭이 0이면 위상 정보가 없으며, 진폭이 작을수록 추정은 불안정해질 수 있습니다. 공통 판독 응답이라는 가정이 깨지면 단순 차분으로 보정할 수 없습니다.
+
+### 3.2. Paper 1 구현에서는 왜 sine 차분의 부호가 반대인가?
+
+앞의 교육용 규약은 cos(φ − α)입니다. 실제 R8 observation model은 아래와 같이 +α 규약과 공통 phase offset을 사용합니다. 구현의 표기에 맞추어 중심을 a, 진폭을 b로 씁니다. θ는 경로 위상이고 φ₀는 공통 판독 위상입니다.
+
+```math
+p_{\alpha}=a+b\cos(\theta+\phi_0+\alpha)
+```
+
+따라서 b > 0인 경우 이 모델의 cosine 및 sine 성분을 추정하는 차분은 다음과 같습니다.
+
+```math
+X=\frac{p_0-p_{\pi}}{2b},\qquad
+Y=\frac{p_{3\pi/2}-p_{\pi/2}}{2b}
+```
+
+이상적으로 X = cos(θ + φ₀), Y = sin(θ + φ₀)입니다. 공통 offset을 빼고 대표 구간으로 변환하여 경로 위상 추정값을 얻습니다.
+
+```math
+\hat{\theta}=\mathrm{wrap}\left(\mathrm{atan2}(Y,X)-\phi_0\right)
+```
+
+wrap은 4절에서 정의합니다. **90°와 270°의 차분 순서가 교육용 규약과 반대**라는 점이 핵심입니다. 실제 구현의 이 추정은 초기화·평가용이며, 최종 count likelihood와 동일한 최적화가 아닙니다. 관측이 누락되거나 accepted count가 0인 경우의 처리는 [B-2](../B2_ramsey_measurement.md)를 참고합니다. Paper 1의 경로별 Ramsey count는 공개 실험 기반 조건을 사용해 생성한 합성 관측입니다. 이 부호 규약만으로 QuTech 실험 장비의 실제 pulse waveform을 확정할 수 없습니다.
 
 ## 4. 그래도 알 수 없는 것 — Phase wrapping
 
 원 위의 최종 방향을 알더라도 몇 바퀴 회전했는지는 알 수 없습니다.
 
-$$
-\cos(\phi+2\pi k)=\cos\phi,\qquad
-\sin(\phi+2\pi k)=\sin\phi.
-$$
+```math
+\cos(\phi+2\pi k)=\cos\phi
+```
 
-$k$는 정수입니다. 예를 들어 90°, 450°, 810°의 최종 상태는 같습니다.
+```math
+\sin(\phi+2\pi k)=\sin\phi
+```
 
+k는 정수입니다. 예를 들어 90°, 450°, 810°의 최종 상태는 같습니다.
 
 ![02 winding](figures/02_winding.svg)
 
 *회전 횟수는 다르지만 마지막 스핀 방향과 모든 Ramsey 측정 확률은 동일합니다.*
 
+대표 위상(wrapped phase)을 [−π, π) 범위로 정하면 다음과 같습니다.
 
-대표 위상(wrapped phase)을 $[-\pi,\pi)$ 범위로 정하면
+```math
+\hat{\phi}=\mathrm{wrap}(\phi)=((\phi+\pi)\bmod 2\pi)-\pi
+```
 
-$$
-\hat\phi=\mathrm{wrap}(\phi)=(\phi+\pi)\bmod 2\pi-\pi.
-$$
+실제 누적 위상은 다음과 같습니다. 여기서 k를 winding integer라고 부릅니다.
 
-실제 누적 위상은 $\phi=\hat\phi+2\pi k$입니다. 여기서 k를 winding integer라고 부릅니다.
+```math
+\phi=\hat{\phi}+2\pi k
+```
 
 | 용어 | 뜻 |
 |---|---|
@@ -349,51 +423,51 @@ $$
 
 ### Branch cut은 물리적 불연속인가?
 
-실제 위상이 $\pi-0.02$에서 $\pi+0.02$로 변했다고 합시다. 실제 변화는 +0.04 rad입니다.
+실제 위상이 π − 0.02에서 π + 0.02로 변했다고 합시다. 실제 변화는 +0.04 rad입니다.
 
-그런데 두 번째 값을 대표 구간 안에 넣으려면 $2\pi$를 빼야 하므로 $-\pi+0.02$가 됩니다.
+그런데 두 번째 값을 대표 구간 안에 넣으려면 2π를 빼야 하므로 −π + 0.02가 됩니다.
 
-대표 위상의 숫자만 거의 $2\pi$만큼 점프했습니다. 원 위의 스핀 방향은 조금만 변했습니다.
-
+대표 위상의 숫자만 거의 2π만큼 점프했습니다. 원 위의 스핀 방향은 조금만 변했습니다.
 
 ![02 branch cut](figures/02_branch_cut.svg)
 
 *왼쪽은 원 위의 작은 변화, 오른쪽은 대표 위상의 수치적 점프입니다. 각도는 가독성을 위해 과장한 모식도입니다.*
 
-
 자동차가 179°에서 181°로 방향을 바꾸었는데 이를 −179°로 표기했다고 해서 358° 회전한 것이 아닌 것과 같습니다.
 
 ## 5. 어차피 2π 차이는 같은 상태인데 왜 연구할까?
 
-$$
-|\psi(\phi+2\pi)\rangle=|\psi(\phi)\rangle.
-$$
+```math
+|\psi(\phi+2\pi)\rangle=|\psi(\phi)\rangle
+```
 
-같은 경로에서 정확히 2π 차이가 나는 두 위상은 스핀 상태가 동일합니다. Virtual Z 보정도 마찬가지입니다. 단일 큐비트의 무조건부 $R_z$ 회전에서는 $R_z(\theta+2\pi)=-R_z(\theta)$이지만 전체 부호는 global phase이므로 관측 결과가 같습니다.
+같은 경로에서 정확히 2π 차이가 나는 두 위상은 스핀 상태가 동일합니다. Virtual Z 보정도 마찬가지입니다. 단일 큐비트의 무조건부 z 회전에서는 다음 관계가 성립하지만 전체 부호는 global phase이므로 관측 결과가 같습니다.
+
+```math
+R_z(\theta+2\pi)=-R_z(\theta)
+```
 
 문제는 **그 위상을 이용해 새 경로의 위상을 예측하는 모델을 만들 때** 발생합니다.
 
-간단한 모델 $\phi(L)=\gamma L$에서 길이 1인 보정 경로의 실제 위상이 $\pi/2$라고 합시다. 두 모델 모두 같은 Ramsey 측정을 설명할 수 있습니다.
+간단한 모델 φ(L) = γL에서 길이 1인 보정 경로의 실제 위상이 π/2라고 합시다. 두 모델 모두 같은 Ramsey 측정을 설명할 수 있습니다.
 
 | | 참 모델 A | 다른 모델 B |
 |---|---:|---:|
-| Scale $\gamma$ | $\pi/2$ | $5\pi/2$ |
-| 보정 경로 L=1 | $\pi/2$ | $5\pi/2$ |
-| 새 경로 L=0.5 | $\pi/4$ | $5\pi/4$ |
+| Scale γ | π/2 | 5π/2 |
+| 보정 경로 L=1 | π/2 | 5π/2 |
+| 새 경로 L=0.5 | π/4 | 5π/4 |
 
 보정 경로에서는 2π 차이지만 새 경로에서는 π 차이입니다. 이때는 물리적 위상 및 virtual Z 보정에 문제가 생길 수 있습니다.
-
 
 ![02 transfer error](figures/02_transfer_error.svg)
 
 *두 모델은 보정 경로에서 구별되지 않지만 새 경로에서는 서로 다른 위상을 예측합니다.*
 
-
-이것이 Paper 1이 관측한 경로의 위상만 맞추지 않고 새로운 경로의 예측을 평가하는 이유입니다. 실제 Fig. 1(b)는 첫 long route의 nominal wrapped phase가 branch cut에 가깝다는 점을 보여 줍니다. 1.3에서 이 문제가 초기화에 어떻게 영향을 미치는지 공부합니다.
+이것이 Paper 1이 관측한 경로의 위상만 맞추지 않고 새로운 경로의 예측을 평가하는 이유입니다. 원고 Fig. 1(b)는 자체 합성 benchmark에서 첫 long route의 nominal wrapped phase가 branch cut에 가깝다는 점을 보여 줍니다. [다음 요약 단원](03_constraints_initialization.md)에서 이 문제가 초기화에 어떻게 영향을 미치는지 다룹니다.
 
 ## 6. 직접 확인
 
-다음은 실제 연구 코드가 아닌 학습용 코드이다. 실행 전에 출력이 어떻게 될지 예상해 본다.
+3D 회전과 네 분석 확률은 [그림 생성 및 검산 코드](generate_ramsey_bloch.mjs)로 확인할 수 있습니다. [실행 및 출처 기록](FIGURE_SOURCES.md)을 참고합니다. 다음은 실제 연구 코드가 아닌 winding 불변성 확인용 코드입니다. 실행 전에 출력이 어떻게 될지 예상해 봅니다.
 
 ```python
 import numpy as np
@@ -408,13 +482,13 @@ print(p_x)
 print(p_y)
 ```
 
-
 ## 연습문제와 해설
 
-1. z축 판독에서 상대 위상을 알 수 없는 이유는? — 진폭의 절댓값 제곱만 관측한다. 두 번째 $\pi/2$ pulse는 적도 방향 정보를 z축 확률로 변환한다.
-2. 이상적인 $\phi=\pi/3$에서 $P_0,P_\pi$는? — $3/4,1/4$. $-\pi/3$도 같다. $\alpha=\pi/2$ 측정은 sine 부호를 구별한다 (minus-alpha 규약).
-3. $5\pi/2,-3\pi/2$의 representative phase와 winding? — 모두 $\pi/2$, winding은 1과 -1. 최종 상태의 주기적 판독으로 구별하지 못한다.
-4. $\pi-0.01$에서 $\pi+0.01$로 이동하면? — 대표 위상은 $\pi-0.01$에서 $-\pi+0.01$로 바뀌지만 실제 변화량은 0.02 rad이다. 새 경로에서 예측 차이가 $2\pi$ 정수배가 아닐 때 상태 예측이 달라질 수 있다.
+1. 같은 경로에서 분석 위상을 0°에서 90°로 바꾸면 free evolution도 바뀌는가? — 이상적인 동일 조건에서는 바뀌지 않습니다. 두 번째 pulse를 바꾸며, 실제 shot별 noise는 별도입니다. 중간 x/y 측정은 없습니다.
+2. z축 판독에서 상대 위상을 알 수 없는 이유는? — 적도면 상태를 바로 판독하면 진폭의 절댓값 제곱만 관측합니다. 두 번째 π/2 pulse는 펄스 전의 적도 성분을 최종 z축 판독 확률로 변환합니다.
+3. 이상적인 φ = π/3에서 네 분석 확률은? — 0.75, 약 0.933, 0.25, 약 0.067입니다. −π/3에서도 0°와 180° 확률은 같지만 90°와 270° 확률은 서로 바뀝니다 (minus-alpha 규약). 회전 후 좌표는 2.4절 표를 참고합니다.
+4. 5π/2, −3π/2의 representative phase와 winding은? — 모두 π/2, winding은 각각 1과 −1입니다. 최종 상태의 주기적 판독으로 구별하지 못합니다.
+5. π − 0.01에서 π + 0.01로 이동하면? — 대표 위상은 π − 0.01에서 −π + 0.01로 바뀌지만 실제 변화량은 0.02 rad입니다. 새 경로에서 예측 차이가 2π의 정수배가 아닐 때 상태 예측이 달라질 수 있습니다.
 
 심화: [B-2](../B2_ramsey_measurement.md), [B-3](../B3_phase_wrapping.md).
 

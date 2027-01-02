@@ -49,3 +49,7 @@ Independent SU(2) cross-check (NumPy, direct Pauli-matrix exponentials): all fou
 ### Targeted editorial correction (2027-01-02)
 
 The Ramsey note was rebuilt from commit 496ee67: only Section 2 is substantively revised. Sections outside it are restored, except the pre-existing Section 4 wrap macro is written using a compatible math command. Section 2 uses fenced math blocks rather than complex inline TeX; 22 blocks were converted locally with MathJax with zero errors and all nine matrix structures checked. The actual GitHub browser rendering was not independently inspected. Figure geometry and committed SVG bytes are unchanged. The analysis table explicitly identifies the pre-pulse Bloch component mapped onto final z, not an intermediate x/y measurement.
+
+### Final document-level rendering check
+
+The follow-up applies necessary improvements outside Section 2 while retaining the original educational sequence. All 44 math fences in the complete Ramsey note rendered with local MathJax without error, with nine matrix structures, six tables and ten image references. A local Markdown/Chromium preview at 1050 and 390 pixels had no horizontal overflow after splitting long expressions. Existing remote SVGs were represented by labeled placeholders in that preview; GitHub's live browser rendering was not independently inspected. No figure or generator bytes changed.
