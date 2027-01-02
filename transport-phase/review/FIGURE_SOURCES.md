@@ -33,13 +33,13 @@ than overwriting it. Use `--overwrite` only when replacement is intended.
 
 ## Right-handed Bloch figures (2027-01-02)
 
-The two new figures are [preparation and free evolution](figures/02_bloch_preparation_right_hand.svg) and [four analysis pulses](figures/02_bloch_analysis_right_hand.svg). [Generator](generate_ramsey_bloch.mjs) computes camera basis, unit Bloch vectors and pulse trajectories using Rodrigues rotation in one right-handed physical coordinate system, then orthographically projects to SVG coordinates (vertical inverted for the screen). All panels share camera direction (4,4,3). The generator checks cyclic right-hand rotations, camera orientation, norm conservation, all four analysis projections, polar angles, and quadrature phase recovery (78 individual assertions in this generation). It produces the exact committed SVG bytes with rounded coordinates. Legacy `02_analysis_rotation.svg` has an incorrect normal-axis symbol: with x right and z up, +y must point into the page, not out. It remains unchanged for provenance but is no longer linked from the lesson. The retained equatorial diagrams use x right, y up (view from +z).
+The two new figures are [preparation and free evolution](figures/02_bloch_preparation_right_hand.svg) and [four analysis pulses](figures/02_bloch_analysis_right_hand.svg). [Generator](generate_ramsey_bloch.py) computes camera basis, unit Bloch vectors and pulse trajectories using Rodrigues rotation in one right-handed physical coordinate system, then orthographically projects to SVG coordinates (vertical inverted for the screen). All panels share camera direction (4,4,3). The generator checks cyclic right-hand rotations, camera orientation, norm conservation, all four analysis projections, polar angles, and quadrature phase recovery (78 individual assertions in this generation). It produces the exact committed SVG bytes with rounded coordinates. Legacy `02_analysis_rotation.svg` has an incorrect normal-axis symbol: with x right and z up, +y must point into the page, not out. It remains unchanged for provenance but is no longer linked from the lesson. The retained equatorial diagrams use x right, y up (view from +z).
 
-Run from the repository root with Node.js 22 or a compatible ES module runtime:
+Run from the repository root with Python 3 (standard library only):
 
 ```bash
-node transport-phase/review/generate_ramsey_bloch.mjs --check
-node transport-phase/review/generate_ramsey_bloch.mjs --output-dir ./ramsey-bloch-export
+python transport-phase/review/generate_ramsey_bloch.py --check
+python transport-phase/review/generate_ramsey_bloch.py --output-dir ./ramsey-bloch-export
 ```
 
 This is a new educational geometry example, not an original device waveform, measured data or a frozen research benchmark. No legacy SVG bytes were replaced. CI also checks SVG XML and file links.
@@ -53,3 +53,7 @@ The Ramsey note was rebuilt from commit 496ee67: only Section 2 is substantively
 ### Final document-level rendering check
 
 The follow-up applies necessary improvements outside Section 2 while retaining the original educational sequence. All 44 math fences in the complete Ramsey note rendered with local MathJax without error, with nine matrix structures, six tables and ten image references. A local Markdown/Chromium preview at 1050 and 390 pixels had no horizontal overflow after splitting long expressions. Existing remote SVGs were represented by labeled placeholders in that preview; GitHub's live browser rendering was not independently inspected. No figure or generator bytes changed.
+
+### Python generator migration (2027-01-02)
+
+The previous Node.js generator was a static SVG generator, not an interactive simulation. The Python replacement reproduced both committed SVG blob hashes locally; 78 geometry/probability assertions and exact-byte checks passed. View the SVG in GitHub, or run the Python generator separately to regenerate it. No new runtime dependency is needed.

@@ -33,12 +33,8 @@ jobs:
         run: |
           python transport-phase/review/reconstruction/paper1_core.py
           python transport-phase/review/export_svg_assets.py --check-only
-      - name: Set up Node for exact Bloch SVG regeneration
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
       - name: Verify right-handed Ramsey geometry and committed SVGs
-        run: node transport-phase/review/generate_ramsey_bloch.mjs --check
+        run: python transport-phase/review/generate_ramsey_bloch.py --check
       - name: Run calculation and figure tests
         working-directory: transport-phase/code
         run: python -m unittest discover -s tests -v
