@@ -12,9 +12,9 @@
 
 ```math
 |\downarrow,v_-\rangle,\quad|\uparrow,v_-\rangle
-$
+```
 
-$
+```math
 |\downarrow,v_+\rangle,\quad|\uparrow,v_+\rangle
 ```
 

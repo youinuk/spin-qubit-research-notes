@@ -54,9 +54,9 @@ H_v=\begin{pmatrix}
 0 & \Delta\\
 \Delta^* & 0
 \end{pmatrix}
-$
+```
 
-$
+```math
 H_v=|\Delta|\begin{pmatrix}
 0 & e^{i\phi_v}\\
 e^{-i\phi_v} & 0
@@ -89,9 +89,9 @@ e^{-i\phi_v} & 0
 
 ```math
 \Delta=\int_{-\infty}^{\infty}\Psi_{+z}^*(z)V(z)\Psi_{-z}(z)\,dz
-$
+```
 
-$
+```math
 \Delta=\int_{-\infty}^{\infty}|F(z)|^2V(z)e^{-i2k_0z}\,dz
 ```
 
@@ -122,9 +122,9 @@ $
 
 ```math
 |\Psi_+(z)|^2 = |F(z)|^2 \left[ 1 + \cos(2k_0 z + \phi_v) \right], 
-$
+```
 
-$
+```math
 |\Psi_-(z)|^2 = |F(z)|^2 \left[ 1 - \cos(2k_0 z + \phi_v) \right]
 ```
 
@@ -180,13 +180,13 @@ E_{\mathrm{VS}}=2|\Delta|
 
 ```math
 |v_-(x_1)\rangle=\frac{|+z\rangle-e^{-i\phi_1}|-z\rangle}{\sqrt{2}}
-$
+```
 
-$
+```math
 |v_+(x_2)\rangle=\frac{|+z\rangle+e^{-i(\phi_1+\pi)}|-z\rangle}{\sqrt{2}}
-$
+```
 
-$
+```math
 |v_-(x_1)\rangle=|v_+(x_2)\rangle
 ```
 
