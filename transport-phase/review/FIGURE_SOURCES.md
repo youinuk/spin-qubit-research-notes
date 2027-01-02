@@ -45,3 +45,7 @@ node transport-phase/review/generate_ramsey_bloch.mjs --output-dir ./ramsey-bloc
 This is a new educational geometry example, not an original device waveform, measured data or a frozen research benchmark. No legacy SVG bytes were replaced. CI also checks SVG XML and file links.
 
 Independent SU(2) cross-check (NumPy, direct Pauli-matrix exponentials): all four computed spinors give the same Bloch coordinates and probabilities as the Rodrigues rotations, with floating-point differences below 1e-12. The projected camera basis determinant is 1 within floating-point precision. This is separate from the generator's 78 assertions.
+
+### Targeted editorial correction (2027-01-02)
+
+The Ramsey note was rebuilt from commit 496ee67: only Section 2 is substantively revised. Sections outside it are restored, except the pre-existing Section 4 wrap macro is written using a compatible math command. Section 2 uses fenced math blocks rather than complex inline TeX; 22 blocks were converted locally with MathJax with zero errors and all nine matrix structures checked. The actual GitHub browser rendering was not independently inspected. Figure geometry and committed SVG bytes are unchanged. The analysis table explicitly identifies the pre-pulse Bloch component mapped onto final z, not an intermediate x/y measurement.
