@@ -1,14 +1,14 @@
 # Paper 1 figure assets
 
-This directory contains 29 committed SVG figure files used by the research review notes.
+The original 29 SVG assets are preserved. Two new computed, right-handed 3D Bloch figures are used by the Ramsey review note.
 
 ## Provenance and limitations
 
-These SVG files are existing figure outputs. The original Python plotting scripts, the
+These SVG files are existing figure outputs. For the original 29 assets, the original Python plotting scripts, the
 underlying plotting data pipeline, and the code that performed the paper's numerical
 calculations were not found in this study repository and are not available locally.
 
-The adjacent `../export_svg_assets.py` script is therefore a **reconstructed asset
+The adjacent `export_svg_assets.py` script is therefore a **reconstructed asset
 exporter only**. It:
 
 - checks that each committed SVG is well-formed XML with an SVG root element;
@@ -30,3 +30,16 @@ python transport-phase/review/export_svg_assets.py --output-dir ./paper1-svg-exp
 
 If a destination file already exists with different contents, the script stops rather
 than overwriting it. Use `--overwrite` only when replacement is intended.
+
+## Right-handed Bloch figures (2027-01-02)
+
+The two new figures are [preparation and free evolution](figures/02_bloch_preparation_right_hand.svg) and [four analysis pulses](figures/02_bloch_analysis_right_hand.svg). [Generator](generate_ramsey_bloch.mjs) computes camera basis, unit Bloch vectors and pulse trajectories using Rodrigues rotation in one right-handed physical coordinate system, then orthographically projects to SVG coordinates (vertical inverted for the screen). All panels share camera direction (4,4,3). The generator checks cyclic right-hand rotations, camera orientation, norm conservation, all four analysis projections, polar angles, and quadrature phase recovery (78 individual assertions in this generation). It produces the exact committed SVG bytes with rounded coordinates. Legacy `02_analysis_rotation.svg` has an incorrect normal-axis symbol: with x right and z up, +y must point into the page, not out. It remains unchanged for provenance but is no longer linked from the lesson. The retained equatorial diagrams use x right, y up (view from +z).
+
+Run from the repository root with Node.js 22 or a compatible ES module runtime:
+
+```bash
+node transport-phase/review/generate_ramsey_bloch.mjs --check
+node transport-phase/review/generate_ramsey_bloch.mjs --output-dir ./ramsey-bloch-export
+```
+
+This is a new educational geometry example, not an original device waveform, measured data or a frozen research benchmark. No legacy SVG bytes were replaced. CI also checks SVG XML and file links.
